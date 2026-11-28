@@ -1,8 +1,16 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Materials Pricing — Working Demo v139</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#222222"><link rel="manifest" href="./manifest.webmanifest"><title>Materials Pricing</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f5f7;color:#222}header{background:#222;color:#fff;padding:16px 18px;position:sticky;top:0;z-index:5}header h1{font-size:20px;margin:0}.tabs{display:flex;background:#fff;border-bottom:1px solid #ddd;position:sticky;top:57px;z-index:4}.tab{flex:1;padding:13px 3px;border:0;background:#fff;font-weight:700}.tab.active{border-bottom:3px solid #222}.wrap{max-width:820px;margin:auto;padding:16px}.card{background:#fff;border:1px solid #ddd;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px #0000000d}.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.supplier-item-stack{display:block}.supplier-item-stack>div{width:100%}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.title{font-size:18px;font-weight:800}.muted{color:#666;font-size:13px}.small{font-size:12px}.btn{border:1px solid #bbb;background:#fff;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer}.primary{background:#222;color:#fff;border-color:#222}.danger{color:#9b1c1c}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #bbb;border-radius:9px;font-size:16px}textarea{min-height:70px}.price{font-size:23px;font-weight:800}.price-unit{font-size:13px;font-weight:700;color:#666}.find-option{min-width:80px}.find-option.primary{box-shadow:0 0 0 2px #222 inset}.tag{display:inline-block;padding:4px 7px;border-radius:6px;background:#eee;font-size:12px;font-weight:700;border:1px solid transparent}.tag-button{font-family:Arial,sans-serif;font-size:12px;font-weight:700;line-height:normal;color:#222;cursor:pointer;appearance:none;-webkit-appearance:none}.notice{background:#f1f1f1;padding:10px;border-radius:9px;font-size:13px}.right{text-align:right}.hr{border:0;border-top:1px solid #ddd;margin:15px 0}.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;justify-content:center;z-index:20}.modalbox{background:#fff;width:min(820px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px}.history{width:100%;border-collapse:collapse;margin-top:10px}.history th,.history td{text-align:left;padding:9px 6px;border-bottom:1px solid #ddd;font-size:13px;vertical-align:top}.history th{font-size:12px;color:#666}.calc{background:#f7f7f7;border-radius:10px;padding:12px;margin-top:12px}.success{font-weight:700}.hidden{display:none}.material-card{padding-top:12px}.group-card{padding-top:12px}.component-amount{font-size:20px;font-weight:800;margin-top:7px}.component-actions{display:flex;align-items:center;gap:8px;margin-top:8px}.component-actions .spacer{flex:1}.component-card .right>.price{margin-top:4px !important}.find-card{padding-top:11px}
-.material-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px}.material-actions .spacer{flex:1}.sale-modal .actions{justify-content:flex-end}.sale-modal .sale-heading{margin-bottom:10px}.sale-modal .sale-cost{margin-top:12px}.sale-modal .sale-fields{margin-top:8px}.sale-modal .sale-result{margin-top:10px}@media(max-width:600px){.grid,.grid3{grid-template-columns:1fr}.grid.measurement-pair{grid-template-columns:1fr 1fr}.history{display:block;overflow-x:auto;white-space:nowrap}.tabs{top:57px}}
+.material-summary-row,.component-summary-row,.group-summary-row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:nowrap;margin-top:5px}.material-actions,.component-actions{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;margin:0;flex:0 0 auto}.material-actions .btn,.component-actions .btn{padding:8px 9px;white-space:nowrap}.material-actions .spacer,.component-actions .spacer{display:none}.material-price-block,.component-price-info{min-width:0;text-align:right;flex:0 1 auto}.material-price-block .price{white-space:nowrap}.material-price-block .small{line-height:1;margin:0}.material-card,.component-card,.group-card{cursor:pointer}.material-card{padding-bottom:10px}.material-card:focus-visible,.component-card:focus-visible,.group-card:focus-visible{outline:2px solid #555;outline-offset:2px}.component-actions{margin-top:0}.group-actions{margin-top:0}.group-price-info{text-align:right;white-space:nowrap}.group-search-row,.component-source-search-row{margin-top:8px}.group-search-row input,.component-source-search-row input{margin:0}.sale-modal .actions{justify-content:flex-end}.sale-modal .sale-heading{margin-bottom:10px}.sale-modal .sale-cost{margin-top:12px}.sale-modal .sale-fields{margin-top:8px}.sale-modal .sale-result{margin-top:10px}@media(max-width:600px){.grid,.grid3{grid-template-columns:1fr}.grid.measurement-pair{grid-template-columns:1fr 1fr}.history{display:block;overflow-x:auto;white-space:nowrap}.tabs{top:57px}.material-actions .btn,.component-actions .btn{padding:6px 7px;font-size:13px}}
+.material-actions .material-log-btn{min-width:82px}
+.csv-import-table{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:10px}
+.csv-import-table th,.csv-import-table td{text-align:left;vertical-align:top;padding:9px 6px;border-bottom:1px solid #ddd;font-size:13px;overflow-wrap:anywhere}
+.csv-import-table th{font-size:12px;color:#666}
+.csv-import-table th:nth-child(1),.csv-import-table th:nth-child(2){width:25%}
+.grid.first-purchase-area-row{grid-template-columns:1fr .9fr 1fr .9fr;gap:8px;align-items:end}
+.grid.first-purchase-area-row>div{min-width:0}
+@media(max-width:600px){.grid.first-purchase-area-row{gap:4px}.grid.first-purchase-area-row label{font-size:11px}.grid.first-purchase-area-row input,.grid.first-purchase-area-row select{min-width:0;padding:9px 3px;font-size:13px}}
 
 .qr-print-box{max-width:1000px}
 .qr-print-controls{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin:18px 0;padding:12px;border:1px solid #ddd;border-radius:10px}
@@ -19,9 +27,28 @@
 @media(max-width:700px){.qr-print-columns{grid-template-columns:1fr}}
 #findFilterRows{display:flex;flex-direction:row;align-items:center;gap:12px;margin-top:14px;width:100%}.find-filter-row{display:flex;align-items:center;gap:7px;flex:1 1 0;min-width:0}.find-filter-row label{margin:0;font-weight:700;white-space:nowrap}.find-filter-select{flex:1 1 auto;width:auto;min-width:0;box-sizing:border-box}@media(max-width:600px){#findFilterRows{flex-direction:row;gap:6px}.find-filter-row{gap:4px}.find-filter-row label{font-size:12px}.find-filter-select{font-size:14px;padding:9px 6px}}
 .group-card .group-actions .sell-btn{background:#000 !important;color:#fff !important;border-color:#000 !important;}
-<style id="component-price-smidge">
-/* Tiny intentional gap between Component filters and price */
-.component-card .price{margin-top:10px !important;}
+.component-price-row{display:flex;flex-direction:row;align-items:baseline;justify-content:flex-end;gap:8px;flex-wrap:nowrap;white-space:nowrap;width:max-content;margin:4px 0 0 auto}
+.component-price-row .price{margin-top:0!important}
+.component-price-row .small{white-space:nowrap}
+.component-price-date{line-height:1;margin:0}
+.component-card .component-actions{margin-top:0;padding-top:0}
+.component-card{padding-bottom:8px!important}
+.material-price-block{text-align:right}
+.history th:nth-child(2),.history td:nth-child(2){min-width:80px!important;width:80px;max-width:80px;white-space:nowrap}
+.history th:nth-child(5),.history td:nth-child(5){width:75px;min-width:75px;max-width:75px;white-space:nowrap}
+.history th:nth-child(6),.history td:nth-child(6){width:210px;min-width:210px}
+.history th:last-child,.history td:last-child{width:130px;min-width:130px;white-space:nowrap;padding-left:4px;padding-right:4px;text-align:right}
+.choice-name{flex:1;text-align:left;border:0;background:transparent;padding:0;font:inherit;color:inherit;cursor:pointer}
+.choice-name:hover{text-decoration:underline}
+.delete-confirm-modal{z-index:30}
+.tab-page-header{padding-bottom:8px}
+.tab-header-actions{display:flex;align-items:center;gap:6px;min-width:0}
+.tab-search-toggle{height:38px;padding:8px 10px;white-space:nowrap}
+.tab-header-search{display:none;flex:0 1 220px;min-width:0}
+.tab-header-search.open{display:block}
+.tab-header-search input{margin:0;padding:8px 10px;font-size:14px}
+@media(max-width:600px){.tab-header-search{flex-basis:clamp(92px,34vw,220px)}.tab-search-toggle{padding:7px 8px;font-size:13px}}
+.sale-modal .sale-heading>div>.muted{margin-top:8px}
 /* Keep creation labels intact and prevent flex shrinking/wrapping. */
 .component-header-btn,.group-header-btn{
   display:inline-flex !important;align-items:center;justify-content:center;
@@ -64,9 +91,9 @@
 .modalbox:has(.history){width:min(1000px,100%)}
 .history{table-layout:auto;min-width:680px}
 .history th,.history td{padding:11px 12px;font-size:14px;white-space:normal}
-.history th:nth-child(1),.history td:nth-child(1){min-width:105px}
-.history th:nth-child(2),.history td:nth-child(2){min-width:190px}
-.history th:last-child,.history td:last-child{min-width:170px}
+.history th:nth-child(1),.history td:nth-child(1){width:90px;min-width:90px;white-space:nowrap;padding-left:4px;padding-right:4px}
+.history th:nth-child(2),.history td:nth-child(2){min-width:80px;width:80px;max-width:80px;white-space:nowrap}
+.history th:last-child,.history td:last-child{min-width:130px}
 .group-item-save-row{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px;flex-wrap:wrap}
 .group-item-save-row label{margin:0;font-size:12px;white-space:nowrap}
 .group-item-save-row input{width:66px;padding:7px 8px;font-size:14px}
@@ -76,10 +103,13 @@
 /* Keep each area measurement paired with its own unit throughout the app. */
 .grid.area-pair,.grid.area-purchase-pair,.grid.area-sale-grid{grid-template-columns:minmax(0,1fr) minmax(105px,.72fr) minmax(0,1fr) minmax(105px,.72fr);gap:8px;align-items:end}
 @media(max-width:600px){.grid.area-pair,.grid.area-purchase-pair,.grid.area-sale-grid{grid-template-columns:minmax(0,1fr) minmax(90px,.72fr) minmax(0,1fr) minmax(90px,.72fr);gap:6px;align-items:end}.grid.area-pair label,.grid.area-purchase-pair label,.grid.area-sale-grid label{font-size:12px}}
+.app-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}.app-header h1{font-size:19px}.header-actions{display:flex;gap:6px}.header-actions .btn{padding:7px 10px;font-size:13px}.pwa-status{max-width:820px;margin:10px auto 0;padding:10px 16px}.csv-preview:empty{display:none}.csv-preview:not(:empty){max-width:820px;margin:12px auto;padding:0 16px}
+@media(max-width:380px){.app-header{padding:9px 10px}.app-header h1{font-size:17px}.header-actions .btn{padding:6px 8px;font-size:12px}}
 </style></head>
-<body><header><h1>Material Pricing — Working Demo v138</h1></header>
+<body><header class="app-header"><h1>Material Pricing</h1><div class="header-actions"><button class="btn" type="button" onclick="downloadSupplierCsv()">Export</button><button class="btn" type="button" onclick="document.getElementById('supplierCsvFile').click()">Import</button><button class="btn" type="button" onclick="openBackup()">Backup</button><button class="btn" id="installApp" type="button" hidden>Install</button><input id="supplierCsvFile" type="file" accept=".csv,text/csv" onchange="previewSupplierCsv(this.files[0])" hidden></div></header>
 <nav class="tabs"><button class="tab active" data-tab="materials">MATERIALS</button><button class="tab" data-tab="components">COMPONENTS</button><button class="tab" data-tab="kits">GROUPS</button></nav>
-<main class="wrap" id="app"></main><div id="modal"></div>
+<div id="pwaStatus" class="notice pwa-status" role="status" aria-live="polite" hidden></div><div id="supplierCsvPreview" class="csv-preview" aria-live="polite"></div><main class="wrap" id="app"></main><div id="modal"></div>
+<script src="./qrcode.js"></script>
 <script>
 // Prevent mouse-wheel scrolling from changing focused numeric fields.
 document.addEventListener('wheel', function(e){
@@ -91,8 +121,11 @@ document.addEventListener('wheel', function(e){
 
 const KEY='mp_full_test_v1';
 const state=JSON.parse(localStorage.getItem(KEY)||'null')||{materials:[],sales:[],kits:[],components:[]};
+state.materials.forEach(m=>{delete m.refreshedAt;delete m.refreshStatus});
 state.components=Array.isArray(state.components)?state.components:[];
+state.components.forEach(c=>delete c.refreshedAt);
 state.choiceLists=state.choiceLists||{};
+function isManualSupplier(source){return ['other','other / manual'].includes(String(source||'').trim().toLowerCase())}
 function initChoiceLists(){
   const defs=[['category','categories'],['material','materials'],['size','sizes']];
   defs.forEach(([key,listKey])=>{
@@ -100,10 +133,17 @@ function initChoiceLists(){
     const fromItems=state.materials.map(m=>(m[key]||'').trim()).filter(Boolean);
     state.choiceLists[listKey]=[...new Set([...existing,...fromItems])].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));
   });
+  const savedSuppliers=(Array.isArray(state.choiceLists.suppliers)?state.choiceLists.suppliers:[]).map(value=>String(value||'').trim()).filter(value=>value&&!isManualSupplier(value));
+  const usedSuppliers=state.materials.flatMap(m=>[
+    m.source&&!isManualSupplier(m.source)?m.source:'',
+    ...(Array.isArray(m.supplierOffers)?m.supplierOffers.map(offer=>offer.supplierName||''):[])
+  ]).map(value=>String(value||'').trim()).filter(Boolean);
+  state.choiceLists.suppliers=[...new Set(['Rio Grande',...savedSuppliers,...usedSuppliers].filter(value=>!isManualSupplier(value)))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));
 }
 initChoiceLists();
 window.findSearch='';
 window.activeFindSearch='';
+window.tabSearchOpen={materials:false,components:false,kits:false};
 let currentTab='sell',editingId=null,historyId=null,editingPurchaseIndex=null;
 const unitDefs={
  length:{in:{name:'inches',factor:1},ft:{name:'feet',factor:12},mm:{name:'mm',factor:0.03937007874015748},cm:{name:'cm',factor:0.3937007874015748}},
@@ -112,6 +152,47 @@ const unitDefs={
  quantity:{each:{name:'each',factor:1},pair:{name:'pair',factor:2}}
 };
 function save(){localStorage.setItem(KEY,JSON.stringify(state))}function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function openBackup(){
+  document.getElementById('modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="row between"><div><div class="title">Backup &amp; Restore</div></div><button type="button" class="btn" onclick="closeModal()">Close</button></div><div class="card" style="margin-top:14px"><div class="title">Save a backup</div><div class="actions"><button type="button" class="btn primary" onclick="downloadBackup()">Download Backup</button></div></div><div class="card"><div class="title">Restore a backup</div><div class="muted" style="margin-top:5px">Restoring replaces the data currently saved in this browser. Export a backup first if you want to keep it.</div><label for="backupFile">Choose a backup file</label><input id="backupFile" type="file" accept=".json,application/json" onchange="restoreBackup(this.files[0])"></div><div class="notice">Backup files may contain inventory and purchase details; keep them private.</div></div></div>`;
+}
+function downloadBackup(){
+  const backup={format:'jewelry-materials-backup',version:1,exportedAt:new Date().toISOString(),data:state};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download=`jewelry-materials-backup-${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function restoreBackupFileData(backup){
+  if(!backup||backup.format!=='jewelry-materials-backup'||backup.version!==1)throw new Error('This is not a supported Jewelry Materials backup.');
+  const data=backup.data;
+  if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('The backup data is invalid.');
+  for(const key of ['materials','sales','kits','components']){
+    if(!Array.isArray(data[key])||data[key].some(item=>!item||typeof item!=='object'||Array.isArray(item)))throw new Error(`The backup has invalid ${key} data.`);
+  }
+  for(const material of data.materials){
+    if(material.productUrl!==undefined&&typeof material.productUrl!=='string')throw new Error('The backup has an invalid product link.');
+    if(material.purchases!==undefined&&(!Array.isArray(material.purchases)||material.purchases.some(p=>!p||typeof p!=='object'||Array.isArray(p))))throw new Error('The backup has invalid purchase data.');
+    for(const purchase of material.purchases||[]){
+      if(purchase.attachments!==undefined&&(!Array.isArray(purchase.attachments)||purchase.attachments.some(link=>typeof link!=='string')))throw new Error('The backup has invalid attachment links.');
+    }
+    if(material.supplierPriceChecks!==undefined&&(!Array.isArray(material.supplierPriceChecks)||material.supplierPriceChecks.some(check=>!check||typeof check!=='object'||Array.isArray(check)||typeof check.supplierName!=='string'||typeof check.supplierItemNumber!=='string'||typeof check.currentPrice!=='number'||!Number.isFinite(check.currentPrice)||check.currentPrice<0||(check.normalizedUnitCost!==undefined&&(typeof check.normalizedUnitCost!=='number'||!Number.isFinite(check.normalizedUnitCost)||check.normalizedUnitCost<0))||typeof check.priceCheckedDate!=='string'||typeof check.importedAt!=='string')))throw new Error('The backup has invalid supplier price-check history.');
+  }
+  if(data.choiceLists!==undefined&&(!data.choiceLists||typeof data.choiceLists!=='object'||Array.isArray(data.choiceLists)||Object.values(data.choiceLists).some(list=>!Array.isArray(list)||list.some(value=>typeof value!=='string'))))throw new Error('The backup has invalid saved choices.');
+  if(data.settings!==undefined&&(!data.settings||typeof data.settings!=='object'||Array.isArray(data.settings)))throw new Error('The backup has invalid settings.');
+  return data;
+}
+async function restoreBackup(file){
+  if(!file)return;
+  try{
+    const backup=JSON.parse(await file.text()),data=restoreBackupFileData(backup);
+    if(!confirm('Restore this backup? It will replace all Jewelry Materials data saved in this browser.'))return;
+    localStorage.setItem(KEY,JSON.stringify(data));
+    location.reload();
+  }catch(error){
+    alert(`Could not restore backup: ${error.message}`);
+    const input=document.getElementById('backupFile');if(input)input.value='';
+  }
+}
 function ensureQrData(m){
   if(!m.qrData){
     m.qrData='material:'+m.id;
@@ -125,24 +206,18 @@ let qrPrintCounts={};
 let qrPrintLabels={};
 let qrPrintQuery='';
 
-function qrImageSources(data){
-  const encoded=encodeURIComponent(data);
-  return [
-    'https://api.qrserver.com/v1/create-qr-code/?size=500x500&margin=10&data='+encoded,
-    'https://quickchart.io/qr?size=500&margin=2&text='+encoded,
-    'https://api.qrserver.com/v1/create-qr-code/?size=500x500&data='+encoded
-  ];
-}
-function qrImageUrl(data){return qrImageSources(data)[0]}
-function qrImageFallback(img,data){
-  const sources=qrImageSources(data);
-  const next=(Number(img.dataset.qrAttempt||0))+1;
-  if(next<sources.length){img.dataset.qrAttempt=String(next);img.src=sources[next];return}
-  img.style.display='none';
-  const note=document.createElement('div');
-  note.className='notice';
-  note.textContent='QR image could not load. Check your internet connection and try again.';
-  img.insertAdjacentElement('afterend',note);
+function qrImageUrl(data){
+  try{
+    if(typeof qrcode!=='function')throw new Error('The local QR generator did not load.');
+    qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
+    const qr=qrcode(0,'M');
+    qr.addData(data);
+    qr.make();
+    return qr.createDataURL(8);
+  }catch(error){
+    alert(`Could not create QR code: ${error.message}`);
+    throw error;
+  }
 }
 function qrEntryKey(type,id){ return type+':'+id; }
 function ensureGroupQrData(g){
@@ -178,7 +253,7 @@ function openQrPrintGroup(id){
   const qrData=ensureGroupQrData(g),qrUrl=qrImageUrl(qrData);
   document.getElementById('modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox">
     <div class="row between"><div><h2 style="margin:0">QR Code</h2><div class="muted">${esc(g.name||'Group')}</div></div><button class="btn" onclick="closeModal()">Close</button></div>
-    <div style="text-align:center;padding:24px 0 10px"><img src="${qrUrl}" onerror="qrImageFallback(this,${JSON.stringify(qrData)})" alt="QR code for ${esc(g.name||'Group')}" width="320" height="320" style="max-width:100%;height:auto"></div>
+    <div style="text-align:center;padding:24px 0 10px"><img src="${qrUrl}" alt="QR code for ${esc(g.name||'Group')}" width="320" height="320" style="max-width:100%;height:auto"></div>
     <div class="notice"><b>Saved QR code</b><br>This QR code is permanently tied to this group. The same code will be shown every time you press QR.</div>
     <div class="row center" style="gap:8px"><button class="btn primary" type="button" onclick="startGroupQrPrint('${esc(g.id)}')">Print</button></div>
   </div></div>`;
@@ -201,14 +276,14 @@ function renderQrPrintSetup(){
   }).join('');
   const labelRows=selected.flatMap(e=>{
     const key=qrEntryKey(e.type,e.id),labels=qrPrintLabels[key]||[{size:qrPrintSizes[key]||'1',count:qrPrintCounts[key]||1}];
-    return labels.flatMap(label=>Array.from({length:Math.max(1,Math.min(100,Number(label.count)||1))},()=>`<div class="qr-preview-item" style="--qr-print-size:${label.size}in"><img src="${qrImageUrl(e.data)}" onerror="qrImageFallback(this,${JSON.stringify(e.data)})" alt="QR code for ${esc(e.name)}"><div>${esc(e.name)}</div></div>`));
+    const qrUrl=qrImageUrl(e.data);
+    return labels.flatMap(label=>Array.from({length:Math.max(1,Math.min(100,Number(label.count)||1))},()=>`<div class="qr-preview-item" style="--qr-print-size:${label.size}in"><img src="${qrUrl}" alt="QR code for ${esc(e.name)}"><div>${esc(e.name)}</div></div>`));
   });
   const totalCodes=labelRows.length;
   document.getElementById('modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox qr-print-box">
-    <div class="row between"><div><h2 style="margin:0">Print QR Codes</h2><div class="muted">Search for an item and add it to your print list. Set the label size and number of copies below.</div></div><button class="btn" onclick="closeModal()">Close</button></div>
+    <div class="row between"><div><h2 style="margin:0">Print QR Codes</h2></div><button class="btn" onclick="closeModal()">Close</button></div>
     <div class="qr-print-controls"><label style="flex:1;min-width:260px"><b>Find a material, component, or group</b><input id="qrItemSearch" type="search" value="${esc(qrPrintQuery)}" placeholder="Type a name, item #, material, category, or size" oninput="searchQrPrintItems(this.value)"></label></div>
-    <div class="qr-print-columns"><div><div class="qr-pick-list" id="qrPickList">${choices||(q?'<div class="muted" style="padding:14px">No matching items.</div>':'')}</div><h3 style="margin-top:18px">Items to print</h3><div class="qr-selected-list">${selectedRows||'<div class="muted">Add items from the search results above.</div>'}</div></div><div><h3>Sheet preview (${totalCodes} QR codes)</h3><div class="qr-sheet-preview">${labelRows.join('')||'<div class="muted">Add at least one item to preview the sheet.</div>'}</div></div></div>
-    <div class="notice">The printed description under each QR code shows only the item name.</div>
+    <div class="qr-print-columns"><div><div class="qr-pick-list" id="qrPickList">${choices||(q?'<div class="muted" style="padding:14px">No matching items.</div>':'')}</div><h3 style="margin-top:18px">Items to print</h3><div class="qr-selected-list">${selectedRows||''}</div></div><div><h3>Sheet preview (${totalCodes} QR codes)</h3><div class="qr-sheet-preview">${labelRows.join('')}</div></div></div>
     <div class="row end" style="gap:8px"><button class="btn primary" type="button" onclick="printQrSheet()" ${totalCodes?'':'disabled'}>Print ${totalCodes} QR code${totalCodes===1?'':'s'}</button></div>
   </div></div>`;
 }
@@ -236,7 +311,7 @@ function toggleQrPrintItem(key,checked){
 function printQrSheet(){
   const entries=getQrEntries().filter(e=>qrPrintSelection.includes(qrEntryKey(e.type,e.id)));
   if(!entries.length)return;
-  const cards=entries.flatMap(e=>{const key=qrEntryKey(e.type,e.id),labels=qrPrintLabels[key]||[{size:qrPrintSizes[key]||'1',count:qrPrintCounts[key]||1}];return labels.flatMap(label=>Array.from({length:Math.max(1,Math.min(100,Number(label.count)||1))},(_,i)=>`<div class="print-qr-card" style="width:${Number(label.size)||1}in"><img src="${qrImageUrl(e.data)}" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://quickchart.io/qr?size=500&text=${encodeURIComponent(e.data)}'}else if(this.dataset.fallback==='1'){this.dataset.fallback='2';this.src='https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(e.data)}'}else{this.style.display='none'}" alt=""><div class="print-qr-label">${esc(e.name)}</div></div>`));}).join('');
+  const cards=entries.flatMap(e=>{const key=qrEntryKey(e.type,e.id),labels=qrPrintLabels[key]||[{size:qrPrintSizes[key]||'1',count:qrPrintCounts[key]||1}],qrUrl=qrImageUrl(e.data);return labels.flatMap(label=>Array.from({length:Math.max(1,Math.min(100,Number(label.count)||1))},()=>`<div class="print-qr-card" style="width:${Number(label.size)||1}in"><img src="${qrUrl}" alt=""><div class="print-qr-label">${esc(e.name)}</div></div>`));}).join('');
   const w=window.open('','_blank');if(!w){alert('Please allow pop-ups for this app so the print sheet can open.');return;}
   w.document.write(`<!doctype html><html><head><title>QR Code Print Sheet</title><style>@page{margin:0.25in}*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0}.sheet{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.15in}.print-qr-card{break-inside:avoid;display:flex;flex-direction:column;align-items:center;padding:.04in}.print-qr-card img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}.print-qr-label{font-size:8pt;text-align:center;overflow-wrap:anywhere}
 /* v136: keep amount and unit controls paired, including on narrow screens. */
@@ -274,7 +349,7 @@ function openQr(id){
   const qrUrl=qrImageUrl(qrData);
   document.getElementById('modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox">
     <div class="row between"><div><h2 style="margin:0">QR Code</h2><div class="muted">${esc(m.name)}</div></div><button class="btn" onclick="closeModal()">Close</button></div>
-    <div style="text-align:center;padding:24px 0 10px"><img src="${qrUrl}" onerror="qrImageFallback(this,${JSON.stringify(qrData)})"  alt="QR code for ${esc(m.name)}" width="320" height="320" style="max-width:100%;height:auto"></div>
+    <div style="text-align:center;padding:24px 0 10px"><img src="${qrUrl}" alt="QR code for ${esc(m.name)}" width="320" height="320" style="max-width:100%;height:auto"></div>
     <div class="notice"><b>Saved QR code</b><br>This QR code is permanently tied to this material item. The same code will be shown every time you press QR.</div>
     <div class="row center" style="gap:8px"><button class="btn primary" type="button" onclick="openQrPrint('${esc(m.id)}')">Print</button></div>
   </div></div>`;
@@ -285,22 +360,480 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&l
 function typeLabel(t){return ({length:'Length',area:'Area',weight:'Weight',quantity:'Quantity'})[t]||t}
 function unitName(type,u){return unitDefs[type]?.[u]?.name||u}
 function factor(type,u){return unitDefs[type]?.[u]?.factor||1}
+function safeWebUrl(value){
+  try{const url=new URL(String(value||'').trim());return url.protocol==='https:'&&!url.username&&!url.password?url:null}
+  catch{return null}
+}
+function rioGrandeProductUrl(value){
+  const url=safeWebUrl(value);
+  return url&&(url.hostname==='riogrande.com'||url.hostname.endsWith('.riogrande.com'))&&!url.username&&!url.password?url:null;
+}
+const LEGACY_SUPPLIER_CSV_HEADERS=['Material ID','Supplier Name','Supplier Item Number','Product Description','Product URL','Current Price','Pack Size or Quantity','Unit','Price Checked Date'];
+const PREVIOUS_SUPPLIER_CSV_HEADERS=['Item Name','Material ID','Supplier Name','Supplier Item Number','Product Description','Product URL','Current Price','Pack Size or Quantity','Unit','Price Checked Date'];
+const PREVIOUS_NO_CURRENT_SUPPLIER_CSV_HEADERS=['Material Name','Material ID','Supplier','Item Number','URL','Material Size','New Price','Date'];
+const PREVIOUS_CURRENT_SUPPLIER_CSV_HEADERS=['Material Name','Material ID','Supplier','Item Number','URL','Material Size','Current Price','New Price','Date'];
+const PREVIOUS_EXTENDED_SUPPLIER_CSV_HEADERS=['Material Name','Material ID','Supplier','Supplier Item Number','Product Description','URL','Material Size','Current Price','New Price','Quantity','Unit','Date of New Information'];
+const PREVIOUS_PACK_DETAILS_SUPPLIER_CSV_HEADERS=['Material Name','Material ID','Supplier','Item Number','URL','Material Size','Quantity / Amount','New Price','Date'];
+const PREVIOUS_QUANTITY_SUPPLIER_CSV_HEADERS=['Material Name','Material ID','Supplier','Item Number','URL','Material Size','Quantity','Amount per Package','New Price','Date'];
+const PREVIOUS_ORDERED_SUPPLIER_CSV_HEADERS=['Material Name','Material ID','Material Size','Quantity per Package','Amount','Supplier','Item ID','Current Price','URL'];
+const PREVIOUS_CURRENT_ORDERED_SUPPLIER_CSV_HEADERS=['Material Name','My Material ID','Material Size','Quantity per Package','Amount','Supplier','Supplier Item ID Number','Current Price','URL'];
+const SUPPLIER_CSV_HEADERS=['Material Name','My Material ID','Material Size','Amount','Supplier','Supplier Item ID Number','Current Price','URL'];
+const SUPPLIER_CSV_FIELDS=['itemName','materialId','materialSize','packDetails','supplierName','supplierItemNumber','newPrice','productUrl'];
+let pendingSupplierCsvRows=null;
+function supplierIdentity(name,itemNumber){return `${String(name||'').trim().toLocaleLowerCase()}\u0000${String(itemNumber||'').trim().toLocaleLowerCase()}`}
+function legacySupplierRowsForMaterial(m){
+  let names=m.source?[m.source]:[];
+  if(isManualSupplier(m.source)){
+    const purchaseSuppliers=[...new Set((m.purchases||[]).map(purchase=>String(purchase.where||'').trim()).filter(Boolean))];
+    if(purchaseSuppliers.length)names=purchaseSuppliers;
+  }
+  return names.map(supplierName=>({supplierName,supplierItemNumber:supplierItemNumberForOffer({supplierName},m),productDescription:m.name||'',productUrl:m.productUrl||'',currentPrice:'',packSize:'',unit:'',priceCheckedDate:''}));
+}
+function supplierItemNumberForOffer(offer,material){
+  const saved=[offer.supplierItemNumber,offer.supplierItemNo,offer.itemNo,offer.itemNumber].find(value=>value!==undefined&&value!==null&&String(value).trim()!=='');
+  if(saved!==undefined)return String(saved);
+  if(supplierIdentity(offer.supplierName,'')!==supplierIdentity(material.source,''))return '';
+  const materialNumber=[material.itemNo,material.supplierItemNumber,material.supplierItemNo,material.itemNumber].find(value=>value!==undefined&&value!==null&&String(value).trim()!=='');
+  return materialNumber===undefined?'':String(materialNumber);
+}
+function supplierRowsForMaterial(m){
+  const rows=(Array.isArray(m.supplierOffers)?m.supplierOffers:[]).map(offer=>({...offer,supplierItemNumber:supplierItemNumberForOffer(offer,m)}));
+  legacySupplierRowsForMaterial(m).forEach(legacy=>{
+    if(!rows.some(offer=>supplierIdentity(offer.supplierName,'')===supplierIdentity(legacy.supplierName,'')))rows.push(legacy);
+  });
+  if(!rows.length)rows.push({supplierName:'',supplierItemNumber:'',productDescription:m.name||'',productUrl:'',currentPrice:'',packSize:'',unit:'',priceCheckedDate:''});
+  return rows;
+}
+function supplierPurchaseForOffer(material,offer){
+  const supplierName=String(offer.supplierName||'').trim();
+  if(!supplierName)return null;
+  return sortedPurchases(material).find(purchase=>{
+    const purchaseSupplier=String(purchase.where||'').trim()||String(material.source||'').trim();
+    return purchaseSupplier&&supplierIdentity(purchaseSupplier,'')===supplierIdentity(supplierName,'');
+  })||null;
+}
+function csvCell(value){const text=String(value??'');return `"${text.replace(/"/g,'""')}"`}
+function csvTextCell(value){
+  const text=String(value??'');
+  return csvCell(text?`="${text.replace(/"/g,'""')}"`:'');
+}
+function decodeCsvTextCell(value){
+  const match=value.match(/^="((?:""|[^"])*)"$/);
+  return match?match[1].replace(/""/g,'"'):value;
+}
+function parseSupplierCsv(text){
+  const input=String(text||'').replace(/^\uFEFF/,'');
+  const records=[];let row=[],cell='',quoted=false,afterQuote=false;
+  for(let i=0;i<input.length;i++){
+    const ch=input[i];
+    if(quoted){
+      if(ch==='"'&&input[i+1]==='"'){cell+='"';i++}
+      else if(ch==='"'){quoted=false;afterQuote=true}
+      else cell+=ch;
+    }else if(ch==='"'){
+      if(cell||afterQuote)throw new Error('Unexpected quote in CSV. Check the row and try again.');
+      quoted=true;
+    }else if(ch===','){
+      row.push(cell);cell='';afterQuote=false;
+    }else if(ch==='\n'||ch==='\r'){
+      if(ch==='\r'&&input[i+1]==='\n')i++;
+      row.push(cell);cell='';afterQuote=false;
+      if(row.some(value=>value.trim()))records.push(row);
+      row=[];
+    }else{
+      if(afterQuote&&!/\s/.test(ch))throw new Error('Unexpected text after a quoted CSV value.');
+      if(!afterQuote)cell+=ch;
+    }
+  }
+  if(quoted)throw new Error('The CSV has an unclosed quoted value.');
+  row.push(cell);if(row.some(value=>value.trim()))records.push(row);
+  if(!records.length)throw new Error('The CSV is empty.');
+  const headers=records.shift().map(value=>value.trim());
+  const currentFormat=headers.length===SUPPLIER_CSV_HEADERS.length&&SUPPLIER_CSV_HEADERS.every((value,index)=>headers[index]===value);
+  const previousOrderedFormat=[PREVIOUS_ORDERED_SUPPLIER_CSV_HEADERS,PREVIOUS_CURRENT_ORDERED_SUPPLIER_CSV_HEADERS].some(format=>headers.length===format.length&&format.every((value,index)=>headers[index]===value));
+  const previousNoCurrentFormat=headers.length===PREVIOUS_NO_CURRENT_SUPPLIER_CSV_HEADERS.length&&PREVIOUS_NO_CURRENT_SUPPLIER_CSV_HEADERS.every((value,index)=>headers[index]===value);
+  const previousCurrentFormat=headers.length===PREVIOUS_CURRENT_SUPPLIER_CSV_HEADERS.length&&PREVIOUS_CURRENT_SUPPLIER_CSV_HEADERS.every((value,index)=>headers[index]===value);
+  const previousPackDetailsFormat=headers.length===PREVIOUS_PACK_DETAILS_SUPPLIER_CSV_HEADERS.length&&PREVIOUS_PACK_DETAILS_SUPPLIER_CSV_HEADERS.every((value,index)=>headers[index]===value);
+  const previousQuantityFormat=headers.length===PREVIOUS_QUANTITY_SUPPLIER_CSV_HEADERS.length&&PREVIOUS_QUANTITY_SUPPLIER_CSV_HEADERS.every((value,index)=>headers[index]===value);
+  const previousFormat=headers.length===PREVIOUS_SUPPLIER_CSV_HEADERS.length&&PREVIOUS_SUPPLIER_CSV_HEADERS.every((value,index)=>headers[index]===value);
+  const previousExtendedFormat=headers.length===PREVIOUS_EXTENDED_SUPPLIER_CSV_HEADERS.length&&PREVIOUS_EXTENDED_SUPPLIER_CSV_HEADERS.every((value,index)=>headers[index]===value);
+  const legacyFormat=headers.length===LEGACY_SUPPLIER_CSV_HEADERS.length&&LEGACY_SUPPLIER_CSV_HEADERS.every((value,index)=>headers[index]===value);
+  if(!currentFormat&&!previousOrderedFormat&&!previousNoCurrentFormat&&!previousCurrentFormat&&!previousPackDetailsFormat&&!previousQuantityFormat&&!previousFormat&&!previousExtendedFormat&&!legacyFormat)throw new Error(`CSV headers must match the exported format exactly: ${SUPPLIER_CSV_HEADERS.join(', ')}.`);
+  return records.map((values,index)=>{
+    if(values.length>headers.length&&values.slice(headers.length).some(value=>value.trim()))throw new Error(`CSV row ${index+2} has too many columns.`);
+    if(legacyFormat){
+      return Object.fromEntries(['materialId','supplierName','supplierItemNumber','productDescription','productUrl','currentPrice','packSize','unit','priceCheckedDate'].map((field,column)=>{
+        const value=String(values[column]??'').trim();
+        return [field,field==='supplierItemNumber'?decodeCsvTextCell(value):value];
+      }).concat([['itemName',''],['materialSize',''],['newPrice',String(values[5]??'').trim()]]));
+    }
+    if(previousFormat){
+      return Object.fromEntries(PREVIOUS_SUPPLIER_CSV_HEADERS.map((_,column)=>{
+        const field=['itemName','materialId','supplierName','supplierItemNumber','productDescription','productUrl','currentPrice','packSize','unit','priceCheckedDate'][column];
+        const value=String(values[column]??'').trim();
+        return [field,field==='supplierItemNumber'?decodeCsvTextCell(value):value];
+      }).concat([['materialSize',''],['newPrice',String(values[6]??'').trim()]]));
+    }
+    if(previousNoCurrentFormat){
+      return Object.fromEntries(PREVIOUS_NO_CURRENT_SUPPLIER_CSV_HEADERS.map((_,column)=>{
+        const field=['itemName','materialId','supplierName','supplierItemNumber','productUrl','materialSize','newPrice','priceCheckedDate'][column];
+        const value=String(values[column]??'').trim();
+        return [field,field==='supplierItemNumber'?decodeCsvTextCell(value):value];
+      }));
+    }
+    if(previousPackDetailsFormat){
+      return Object.fromEntries(PREVIOUS_PACK_DETAILS_SUPPLIER_CSV_HEADERS.map((_,column)=>{
+        const field=['itemName','materialId','supplierName','supplierItemNumber','productUrl','materialSize','packDetails','newPrice','priceCheckedDate'][column];
+        const value=String(values[column]??'').trim();
+        return [field,field==='supplierItemNumber'?decodeCsvTextCell(value):value];
+      }));
+    }
+    if(previousQuantityFormat){
+      return Object.fromEntries(PREVIOUS_QUANTITY_SUPPLIER_CSV_HEADERS.map((_,column)=>{
+        const field=['itemName','materialId','supplierName','supplierItemNumber','productUrl','materialSize','packageCount','packDetails','newPrice','priceCheckedDate'][column];
+        const value=String(values[column]??'').trim();
+        return [field,field==='supplierItemNumber'?decodeCsvTextCell(value):value];
+      }));
+    }
+    if(previousCurrentFormat){
+      return Object.fromEntries(PREVIOUS_CURRENT_SUPPLIER_CSV_HEADERS.map((_,column)=>{
+        const field=['itemName','materialId','supplierName','supplierItemNumber','productUrl','materialSize','currentPrice','newPrice','priceCheckedDate'][column];
+        const value=String(values[column]??'').trim();
+        return [field,field==='supplierItemNumber'?decodeCsvTextCell(value):value];
+      }));
+    }
+    if(previousExtendedFormat){
+      return Object.fromEntries(PREVIOUS_EXTENDED_SUPPLIER_CSV_HEADERS.map((_,column)=>{
+        const field=['itemName','materialId','supplierName','supplierItemNumber','productDescription','productUrl','materialSize','currentPrice','newPrice','packSize','unit','priceCheckedDate'][column];
+        const value=String(values[column]??'').trim();
+        return [field,field==='supplierItemNumber'?decodeCsvTextCell(value):value];
+      }));
+    }
+    if(previousOrderedFormat){
+      return Object.fromEntries(['itemName','materialId','materialSize','packageCount','packDetails','supplierName','supplierItemNumber','newPrice','productUrl'].map((field,column)=>{
+        const value=String(values[column]??'').trim();
+        return [field,field==='supplierItemNumber'?decodeCsvTextCell(value):value];
+      }).concat([['autoPriceDate',true]]));
+    }
+    return Object.fromEntries(SUPPLIER_CSV_FIELDS.map((field,column)=>{
+      const value=String(values[column]??'').trim();
+      return [field,field==='supplierItemNumber'?decodeCsvTextCell(value):value];
+    }).concat([['autoPriceDate',true]]));
+  });
+}
+function checkedCsvDate(value){
+  if(!value)return true;
+  return /^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(`${value}T00:00:00Z`))&&new Date(`${value}T00:00:00Z`).toISOString().slice(0,10)===value;
+}
+function normalizeCsvDate(value){
+  const text=String(value??'').trim();
+  if(!text)return '';
+  if(checkedCsvDate(text))return text;
+  const isoMatch=text.match(/^(\d{4}-\d{2}-\d{2})(?:[T\s].*)?$/);
+  if(isoMatch&&checkedCsvDate(isoMatch[1]))return isoMatch[1];
+  if(/^\d{1,5}(?:\.\d+)?$/.test(text)){
+    const serial=Number(text),days=Math.floor(serial);
+    if(days>=1&&days<=2958465){
+      const excelLeapBugOffset=days<60?1:0;
+      const excelDate=new Date(Date.UTC(1899,11,30)+(days+excelLeapBugOffset)*86400000).toISOString().slice(0,10);
+      if(checkedCsvDate(excelDate))return excelDate;
+    }
+  }
+  const match=text.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{2}|\d{4})(?:\s+.*)?$/);
+  if(!match)return null;
+  const month=Number(match[1]),day=Number(match[2]),shortYear=Number(match[3]);
+  const year=match[3].length===2?(shortYear<50?2000+shortYear:1900+shortYear):shortYear;
+  const normalized=`${String(year).padStart(4,'0')}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+  return checkedCsvDate(normalized)?normalized:null;
+}
+function parseCsvPrice(value){
+  if(!value)return null;
+  const normalized=value.replace(/[$,\s]/g,'');
+  if(!/^(?:\d+\.?\d*|\.\d+)$/.test(normalized))return NaN;
+  const price=Number(normalized);
+  return Number.isFinite(price)&&price>=0?price:NaN;
+}
+function parseAreaPackDimensions(text,material,rowNumber){
+  const number='((?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?|\\.\\d+)';
+  const match=String(text).trim().match(new RegExp(`^${number}\\s*([a-z]+)\\s*[x×]\\s*${number}\\s*([a-z]+)$`,'i'));
+  if(!match)throw new Error(`CSV row ${rowNumber} needs area dimensions such as 6 in x 12 in.`);
+  const resolveUnit=value=>Object.keys(unitDefs.length).find(key=>key.toLowerCase()===value.toLowerCase()||unitName('length',key).toLowerCase()===value.toLowerCase());
+  const length=Number(match[1].replace(/,/g,'')),width=Number(match[3].replace(/,/g,''));
+  const lengthUnit=resolveUnit(match[2]),widthUnit=resolveUnit(match[4]);
+  if(!(length>0)||!(width>0)||!Number.isFinite(length)||!Number.isFinite(width)||!lengthUnit||!widthUnit||!unitDefs.area[material.standardUnit])throw new Error(`CSV row ${rowNumber} needs positive area dimensions and valid length units, such as 6 in x 12 in.`);
+  const area=length*factor('length',lengthUnit)*width*factor('length',widthUnit)/factor('area',material.standardUnit);
+  if(!(area>0)||!Number.isFinite(area))throw new Error(`CSV row ${rowNumber} has invalid area dimensions.`);
+  return {packSize:String(area),unit:material.standardUnit,dimensions:`${length} ${lengthUnit} x ${width} ${widthUnit}`};
+}
+function supplierPackDetailsText(material,offer,purchase){
+  let quantity=String(offer.packSize??'').trim(),unit=String(offer.unit??'').trim();
+  if(material.measureType==='area'){
+    if(offer.packDimensions)return offer.packDimensions;
+    if(purchase&&purchase.length>0&&purchase.width>0&&unitDefs.length[purchase.lengthUnit]&&unitDefs.length[purchase.widthUnit]){
+      const dimensions=`${purchase.length} ${purchase.lengthUnit} x ${purchase.width} ${purchase.widthUnit}`;
+      if(!quantity)return dimensions;
+      const offerUnit=unit||material.standardUnit;
+      if(unitDefs.area[offerUnit]&&unitDefs.area[material.standardUnit]){
+        const area=Number(parseAreaPackDimensions(dimensions,material,0).packSize);
+        const savedArea=Number(quantity)*factor('area',offerUnit)/factor('area',material.standardUnit);
+        if(Number.isFinite(savedArea)&&Math.abs(savedArea-area)<=Math.max(1,Math.abs(area))*1e-10)return dimensions;
+      }
+    }
+  }
+  if(!quantity&&purchase){
+    if(material.measureType==='area'){
+      const standardFactor=factor('area',material.standardUnit);
+      quantity=String(baseAmount(purchase,material)/purchaseItemCount(purchase)/standardFactor);
+      unit=material.standardUnit;
+    }else{
+      quantity=String(material.measureType==='quantity'?purchase.quantity??'':purchase.amount??'').trim();
+      unit=String(purchase.unit||material.standardUnit||'').trim();
+    }
+  }
+  if(quantity&&!unit)unit=String(material.standardUnit||'').trim();
+  return quantity?`${quantity}${unit?` ${unit}`:''}`:'';
+}
+function parseSupplierPackDetails(value,material,offer,rowNumber){
+  const text=String(value??'').trim();
+  if(material.measureType==='area'&&/[x×]/i.test(text))return parseAreaPackDimensions(text,material,rowNumber);
+  const match=text.match(/^((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?:\s*)(.*?)$/);
+  if(!match)throw new Error(`CSV row ${rowNumber} needs Amount in a format such as 10 ft.`);
+  const packSize=match[1].replace(/,/g,'');
+  const enteredUnit=match[2].trim().replace(/\.$/,'');
+  const type=material.measureType,units=unitDefs[type]||{};
+  const requestedUnit=enteredUnit||String(offer.unit||material.standardUnit||'').trim();
+  const unit=Object.keys(units).find(candidate=>candidate.toLowerCase()===requestedUnit.toLowerCase()||unitName(type,candidate).toLowerCase()===requestedUnit.toLowerCase());
+  if(enteredUnit&&!unit)throw new Error(`CSV row ${rowNumber} has an invalid unit in Amount for this ${type} material.`);
+  return {packSize,unit:unit||requestedUnit};
+}
+function supplierPricePerStandardUnit(price,packSize,unit,material,rowNumber){
+  const quantity=parseCsvPrice(packSize),type=material.measureType,standard=material.standardUnit;
+  if(!(quantity>0))throw new Error(`CSV row ${rowNumber} needs a positive Amount, such as 10 ft, to convert the price to this material's current cost.`);
+  const units=unitDefs[type]||{},input=String(unit||standard||'').trim().toLowerCase();
+  const key=Object.keys(units).find(candidate=>candidate.toLowerCase()===input||unitName(type,candidate).toLowerCase()===input);
+  if(!key)throw new Error(`CSV row ${rowNumber} needs a valid ${type} unit in Amount to convert the price to this material's current cost.`);
+  const standardFactor=factor(type,standard),packageStandardUnits=quantity*factor(type,key)/standardFactor;
+  if(!(packageStandardUnits>0)||!Number.isFinite(packageStandardUnits))throw new Error(`CSV row ${rowNumber} has an invalid package quantity for this material.`);
+  return price/packageStandardUnits;
+}
+function supplierImportPlan(rows){
+  const materials=new Map(state.materials.map(material=>[String(material.id),material]));
+  const seen=new Set(),pending=new Map(),pendingSizes=new Map(),seenSizes=new Map(),ignoredIds=new Set(),changes=[];
+  rows.forEach((row,index)=>{
+    if(!row.materialId)throw new Error(`CSV row ${index+2} is missing its Material ID.`);
+    const material=materials.get(row.materialId);
+    if(!material){ignoredIds.add(row.materialId);return}
+    const updates=[];
+    if(row.materialSize){
+      const seenSize=seenSizes.get(row.materialId);
+      if(seenSize&&seenSize!==row.materialSize)throw new Error(`CSV rows for material ${row.materialId} contain different Material Size values.`);
+      seenSizes.set(row.materialId,row.materialSize);
+    }
+    if(row.materialSize&&String(material.size||'')!==row.materialSize){
+      pendingSizes.set(row.materialId,row.materialSize);
+      updates.push({field:'materialSize',value:row.materialSize});
+    }
+    if(!row.supplierName){
+      if(['supplierItemNumber','productUrl','currentPrice','newPrice','packageCount','packDetails','packSize','unit','priceCheckedDate'].some(field=>row[field]))throw new Error(`CSV row ${index+2} has supplier details but no Supplier name.`);
+      if(updates.length)changes.push({materialId:row.materialId,supplierName:'',supplierItemNumber:'',added:false,updates,priceCheck:null});
+      return;
+    }
+    const key=`${row.materialId}\u0001${supplierIdentity(row.supplierName,row.supplierItemNumber)}`;
+    if(seen.has(key))throw new Error(`CSV has duplicate supplier rows for ${row.supplierName} / ${row.supplierItemNumber||'(no item number)'} on material ${row.materialId}.`);
+    seen.add(key);
+    const price=parseCsvPrice(row.newPrice),normalizedDate=row.autoPriceDate?'':normalizeCsvDate(row.priceCheckedDate);
+    if(Number.isNaN(price))throw new Error(`CSV row ${index+2} has an invalid ${row.autoPriceDate?'Current':'New'} Price.`);
+    if(normalizedDate===null)throw new Error(`CSV row ${index+2} must have a valid Date. Use YYYY-MM-DD, M/D/YYYY, or an Excel date value.`);
+    if(row.newPrice&&!normalizedDate&&!row.autoPriceDate)throw new Error(`CSV row ${index+2} needs a Date when New Price is entered.`);
+    if(row.productUrl&&!safeWebUrl(row.productUrl))throw new Error(`CSV row ${index+2} has an invalid Product URL. Use an HTTPS URL.`);
+    row.priceCheckedDate=normalizedDate;
+    let offers=pending.get(row.materialId);
+    if(!offers){offers=(Array.isArray(material.supplierOffers)?material.supplierOffers:[]).map(offer=>({...offer}));pending.set(row.materialId,offers)}
+    let matching=offers.filter(offer=>supplierIdentity(offer.supplierName,supplierItemNumberForOffer(offer,material))===supplierIdentity(row.supplierName,row.supplierItemNumber));
+    const legacy=legacySupplierRowsForMaterial(material).find(offer=>supplierIdentity(offer.supplierName,offer.supplierItemNumber)===supplierIdentity(row.supplierName,row.supplierItemNumber));
+    if(!matching.length&&legacy)matching=[legacy];
+    if(matching.length>1)throw new Error(`Material ${row.materialId} has duplicate saved entries for supplier ${row.supplierName} and item ${row.supplierItemNumber}. Resolve them before importing.`);
+    const offer=matching[0]||{supplierName:row.supplierName,supplierItemNumber:row.supplierItemNumber,productDescription:'',productUrl:'',currentPrice:'',packSize:'',unit:'',priceCheckedDate:''};
+    const isNew=!matching.length;
+    const legacySeed=Boolean(matching.length&&legacy&&!offers.includes(offer));
+    if(row.packDetails){
+      const packDetails=parseSupplierPackDetails(row.packDetails,material,offer,index+2);
+      row.packSize=packDetails.packSize;
+      row.unit=packDetails.unit;
+      if(material.measureType==='area'){
+        if(packDetails.dimensions&&packDetails.dimensions!==offer.packDimensions)updates.push({field:'packDimensions',value:packDetails.dimensions});
+      }
+    }
+    if(material.measureType==='area'&&offer.packDimensions&&(row.packSize||row.unit)&&!updates.some(update=>update.field==='packDimensions')){
+      const previousArea=Number(parseAreaPackDimensions(offer.packDimensions,material,index+2).packSize);
+      const nextUnit=row.unit||offer.unit||material.standardUnit;
+      const newArea=Number(row.packSize||offer.packSize)*factor('area',nextUnit)/factor('area',material.standardUnit);
+      if(!unitDefs.area[nextUnit]||!Number.isFinite(newArea)||Math.abs(previousArea-newArea)>Math.max(1,Math.abs(previousArea))*1e-10)updates.push({field:'packDimensions',value:''});
+    }
+    const priceChanged=Boolean(row.newPrice&&(offer.currentPrice===undefined||offer.currentPrice===null||offer.currentPrice===''||Number(offer.currentPrice)!==price));
+    const amountChanged=Boolean((row.packSize&&String(offer.packSize??'')!==row.packSize)||(row.unit&&String(offer.unit??'')!==row.unit));
+    const recordPrice=Boolean(row.newPrice&&(!row.autoPriceDate||priceChanged||amountChanged));
+    const normalizedUnitCost=recordPrice? supplierPricePerStandardUnit(price,row.packSize||offer.packSize,row.unit||offer.unit,material,index+2):null;
+    if(recordPrice&&row.autoPriceDate){
+      const now=new Date();
+      row.priceCheckedDate=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+    }
+    for(const field of ['productDescription','productUrl','packSize','unit','priceCheckedDate']){
+      const value=row[field];
+      if(value&&String(offer[field]??'')!==value)updates.push({field,value});
+    }
+    if(priceChanged)updates.push({field:'currentPrice',value:price});
+    const priceCheck=recordPrice?{supplierName:row.supplierName,supplierItemNumber:row.supplierItemNumber,currentPrice:price,normalizedUnitCost,packSize:row.packSize||offer.packSize||'',unit:row.unit||offer.unit||material.standardUnit||'',priceCheckedDate:row.priceCheckedDate,importedAt:new Date().toISOString()}:null;
+    if(isNew||legacySeed){
+      for(const update of updates)if(update.field!=='materialSize')offer[update.field]=update.value;
+      if(isNew||legacySeed)offers.push(offer);
+      changes.push({materialId:row.materialId,supplierName:row.supplierName,supplierItemNumber:row.supplierItemNumber,added:true,updates,priceCheck});
+    }else if(updates.length||priceCheck){
+      updates.forEach(update=>{if(update.field!=='materialSize')offer[update.field]=update.value});
+      changes.push({materialId:row.materialId,supplierName:row.supplierName,supplierItemNumber:row.supplierItemNumber,added:false,updates,priceCheck});
+    }
+  });
+  return {pending,pendingSizes,changes,ignoredIds:[...ignoredIds]};
+}
+function supplierCsvContent(){
+  const lines=[SUPPLIER_CSV_HEADERS.map(csvCell).join(',')];
+  const writeRow=values=>lines.push(values.map(csvCell).join(','));
+  state.materials.forEach(material=>{
+    supplierRowsForMaterial(material).forEach(offer=>{
+      const purchase=supplierPurchaseForOffer(material,offer);
+      writeRow([
+        material.name,`${material.id}          `,material.size,
+        supplierPackDetailsText(material,offer,purchase),offer.supplierName,
+        offer.supplierItemNumber,'',offer.productUrl
+      ]);
+    });
+  });
+  return '\uFEFF'+lines.join('\r\n')+'\r\n';
+}
+function downloadSupplierCsv(){
+  const blob=new Blob([supplierCsvContent()],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download=`jewelry-materials-${new Date().toISOString().slice(0,10)}.csv`;link.type='text/csv';
+  document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function previewSupplierCsv(file){
+  const preview=document.getElementById('supplierCsvPreview');pendingSupplierCsvRows=null;
+  if(!file||!preview)return;
+  try{
+    const rows=parseSupplierCsv(await file.text()),plan=supplierImportPlan(rows);
+    pendingSupplierCsvRows=rows;
+    const changes=plan.changes;
+    const changeRows=changes.slice(0,30).map(change=>{
+      const current=state.materials.find(material=>String(material.id)===change.materialId);
+      const currentOffer=current&&supplierRowsForMaterial(current).find(offer=>supplierIdentity(offer.supplierName,offer.supplierItemNumber)===supplierIdentity(change.supplierName,change.supplierItemNumber));
+      const summary=[...change.updates.map(update=>`${update.field}: ${String(update.field==='materialSize'?current?.size??'blank':currentOffer?.[update.field]??'blank')} → ${String(update.value)}`),...(change.priceCheck?[`Price: ${money(change.priceCheck.currentPrice)} on ${formatDateMDY(change.priceCheck.priceCheckedDate)}`]:[])].join('; ');
+      return `<tr><td>${esc(change.materialId)}</td><td>${esc(change.supplierName)} · ${esc(change.supplierItemNumber||'No item number')}</td><td>${change.added?'Add supplier':'Update'}${summary?`<div class="small muted">${esc(summary)}</div>`:''}</td></tr>`;
+    }).join('');
+    preview.innerHTML=`<div class="notice" style="margin-top:12px"><b>Preview</b><br>${changes.length} spreadsheet row${changes.length===1?'':'s'} will be added or updated. ${plan.ignoredIds.length?`${plan.ignoredIds.length} unknown material ID${plan.ignoredIds.length===1?'':'s'} will be ignored: ${plan.ignoredIds.slice(0,10).map(esc).join(', ')}${plan.ignoredIds.length>10?'…':''}.`:''} Current Price is the supplier's price for the listed amount. Amount includes its unit (for example, 10 ft) and is used to calculate unit cost. Changed prices are dated when imported. Blank cells will not clear saved values. Price updates are marked as not purchases.</div>${changes.length?`<table class="csv-import-table"><thead><tr><th>Material ID</th><th>Supplier</th><th>Proposed change</th></tr></thead><tbody>${changeRows}</tbody></table>${changes.length>30?`<div class="muted">Showing 30 of ${changes.length} changes.</div>`:''}<div class="actions"><button type="button" class="btn primary" onclick="applySupplierCsvImport()">Confirm and apply ${changes.length} change${changes.length===1?'':'s'}</button><button type="button" class="btn" onclick="cancelSupplierCsvImport()">Cancel</button></div>`:'<div class="notice" style="margin-top:8px">There are no changes to apply.</div>'}`;
+  }catch(error){
+    preview.innerHTML=`<div class="notice" role="alert" style="margin-top:12px">Could not preview CSV: ${esc(error.message)}</div>`;
+    const input=document.getElementById('supplierCsvFile');if(input)input.value='';
+  }
+}
+function applySupplierCsvImport(){
+  if(!pendingSupplierCsvRows)return;
+  try{
+    const plan=supplierImportPlan(pendingSupplierCsvRows);
+    if(!plan.changes.length)return alert('There are no supplier changes to apply.');
+    if(!confirm(`Apply ${plan.changes.length} supplier change${plan.changes.length===1?'':'s'}? The newest checked supplier price per material will update current costs throughout the app. Purchase entries will not change.`))return;
+    const checksByMaterial=new Map();
+    plan.changes.forEach(change=>{if(change.priceCheck){const checks=checksByMaterial.get(change.materialId)||[];checks.push(change.priceCheck);checksByMaterial.set(change.materialId,checks)}});
+    const updatedMaterials=state.materials.map(material=>{
+      const key=String(material.id),offers=plan.pending.get(key),checks=checksByMaterial.get(key),size=plan.pendingSizes.get(key);
+      if(!offers&&!checks&&size===undefined)return material;
+      const updated={...material,...(offers?{supplierOffers:offers}:{}),...(size!==undefined?{size}:{})};
+      if(checks){
+        updated.supplierPriceChecks=[...(material.supplierPriceChecks||[]),...checks];
+        const latest=checks.slice().sort((a,b)=>String(b.priceCheckedDate||'').localeCompare(String(a.priceCheckedDate||''))||String(b.importedAt||'').localeCompare(String(a.importedAt||'')))[0];
+        if(latest?.normalizedUnitCost!==undefined){
+          updated.currentCost=latest.normalizedUnitCost;
+          updated.costRepresents=`Supplier price · ${latest.packSize} ${latest.unit}`.trim();
+          updated.currentCostBasisUnit=unitName(updated.measureType,updated.standardUnit);
+          updated.currentCostUpdatedAt=latest.priceCheckedDate||latest.importedAt;
+        }
+      }
+      return updated;
+    });
+    const updatedChoiceLists={...state.choiceLists};
+    if(plan.pendingSizes.size){
+      updatedChoiceLists.sizes=[...new Set([...(updatedChoiceLists.sizes||[]),...plan.pendingSizes.values()])].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));
+    }
+    localStorage.setItem(KEY,JSON.stringify({...state,materials:updatedMaterials,choiceLists:updatedChoiceLists}));
+    state.materials=updatedMaterials;
+    state.choiceLists=updatedChoiceLists;
+    pendingSupplierCsvRows=null;materials();
+    const preview=document.getElementById('supplierCsvPreview');
+    if(preview)preview.innerHTML='<div class="notice success" style="margin-top:12px">Supplier spreadsheet changes were saved.</div>';
+  }catch(error){
+    alert(`Could not apply CSV changes: ${error.message}`);
+  }
+}
+function cancelSupplierCsvImport(){
+  pendingSupplierCsvRows=null;
+  const input=document.getElementById('supplierCsvFile');if(input)input.value='';
+  const preview=document.getElementById('supplierCsvPreview');if(preview)preview.innerHTML='';
+}
+function attachmentLinks(value){return String(value||'').split(/\r?\n/).map(link=>link.trim()).filter(Boolean)}
+function validAttachmentLinks(links){return links.every(link=>safeWebUrl(link))}
+function purchaseItemCount(p){return Number(p?.itemCount??1)}
+function validPurchaseItemCount(count){return Number.isSafeInteger(count)&&count>0}
 function baseAmount(p,m){
-  if(m.measureType==='length') return Number(p.amount||0)*factor('length',p.unit);
-  if(m.measureType==='area') return Number(p.length||0)*factor('length',p.lengthUnit)*Number(p.width||0)*factor('length',p.widthUnit);
-  if(m.measureType==='weight') return Number(p.amount||0)*factor('weight',p.unit);
-  return Number(p.quantity||0)*factor('quantity',p.unit);
+  let amount;
+  if(m.measureType==='length') amount=Number(p.amount||0)*factor('length',p.unit);
+  else if(m.measureType==='area') amount=Number(p.length||0)*factor('length',p.lengthUnit)*Number(p.width||0)*factor('length',p.widthUnit);
+  else if(m.measureType==='weight') amount=Number(p.amount||0)*factor('weight',p.unit);
+  else amount=Number(p.quantity||0)*factor('quantity',p.unit);
+  return amount*purchaseItemCount(p);
 }
 function baseLabel(m){return m.standardUnit||({length:'in',area:'sq in',weight:'g',quantity:'each'})[m.measureType]||''}
-function displayBasis(m,p){
+function purchaseUnitBasis(m,p){
  if(!p)return 'Not set';
  if(m.measureType==='length')return `${p.amount} ${unitName('length',p.unit)}`;
  if(m.measureType==='area')return `${p.length} ${unitName('length',p.lengthUnit)} × ${p.width} ${unitName('length',p.widthUnit)}`;
  if(m.measureType==='weight')return `${p.amount} ${unitName('weight',p.unit)}`;
  return `${p.quantity} ${unitName('quantity',p.unit)}`;
 }
+function displayBasis(m,p){
+ if(!p)return 'Not set';
+ const count=purchaseItemCount(p);
+ const basis=purchaseUnitBasis(m,p);
+ return count===1?basis:`${count} items · ${basis}`;
+}
 function render(){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===currentTab));if(currentTab==='materials')materials();else if(currentTab==='components')components();else if(currentTab==='add')addItem();else if(currentTab==='kits')kits();else {currentTab='materials';materials()}}
+function positionEditorActions(container){
+  if(!container)return;
+  const cancel=[...container.querySelectorAll('button')].find(button=>button.textContent.trim()==='Cancel');
+  if(!cancel)return;
+  const save=container.querySelector('button[onclick^="saveItem("],button[onclick^="saveComponent("],button[onclick^="saveGroup("]');
+  if(save)save.parentElement.insertBefore(cancel,save);
+  else{
+    let actions=cancel.parentElement;
+    if(!actions.classList.contains('actions')){
+      actions=document.createElement('div');
+      actions.className='actions';
+      actions.style.justifyContent='flex-end';
+      container.appendChild(actions);
+    }
+    actions.appendChild(cancel);
+  }
+}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{currentTab=b.dataset.tab;editingId=null;render()});
+function toggleTabSearch(tab){
+  if(!Object.prototype.hasOwnProperty.call(window.tabSearchOpen,tab))return;
+  window.tabSearchOpen[tab]=!window.tabSearchOpen[tab];
+  if(tab==='materials')materials();
+  else if(tab==='components')components();
+  else if(tab==='kits')kits();
+  if(window.tabSearchOpen[tab]){
+    const inputId={materials:'materialFindInput',components:'componentTabSearch',kits:'groupTabSearch'}[tab];
+    document.getElementById(inputId)?.focus();
+  }
+}
 function materials(){
  let list=state.materials.slice();
  if(window.activeFindSearch){
@@ -313,13 +846,25 @@ function materials(){
   }
  if(window.pinnedMaterialId){let i=list.findIndex(m=>m.id===window.pinnedMaterialId);if(i>0){let [x]=list.splice(i,1);list.unshift(x)}}
  let filterLabel=window.activeFindSearch||'';
- let h=`<div class="row between"><div><div class="title">Materials</div><div class="muted">Current cost follows the most recent purchase.</div></div><button class="btn primary material-header-btn" onclick="editingId=null;currentTab='add';render()" aria-label="Add material" title="Add material">+</button></div>`;
- h+=`<div class="card find-card" style="margin-top:12px"><label>Find a material</label><input id="materialFindInput" type="search" value="${esc(window.activeFindSearch||'')}" placeholder="Search name, category, material, size, or item number…" oninput="const pos=this.selectionStart;window.activeFindSearch=this.value;window.findSearch=this.value;materials();const next=document.getElementById('materialFindInput');if(next){next.focus();next.setSelectionRange(pos,pos)}"></div>`;
+ let h=`<div class="row between tab-page-header"><div><div class="title">Materials</div></div><div class="tab-header-actions"><button type="button" class="btn tab-search-toggle" onclick="toggleTabSearch('materials')" aria-label="Search materials" title="Search materials">Search</button><div class="tab-header-search ${window.tabSearchOpen.materials?'open':''}"><input id="materialFindInput" type="search" aria-label="Search materials" value="${esc(window.activeFindSearch||'')}" placeholder="Search materials..." oninput="const pos=this.selectionStart;window.activeFindSearch=this.value;window.findSearch=this.value;materials();const next=document.getElementById('materialFindInput');if(next){next.focus();next.setSelectionRange(pos,pos)}"></div><button class="btn primary material-header-btn" onclick="editingId=null;currentTab='add';render()" aria-label="Add material" title="Add material">+</button></div></div>`;
  if(filterLabel)h+=`<div class="notice" style="margin:12px 0">Showing: <b>${esc(filterLabel)}</b> <button class="btn" style="float:right;padding:5px 9px" onclick="window.activeFindSearch='';window.findSearch='';render()">Show All</button></div>`;
  if(!list.length)h+=`<div class="card"><div class="muted">No materials match this filter.</div></div>`;
  list.forEach(m=>{let latest=sortedPurchases(m)[0],cost=m.currentCost||0,customer=round50(cost*(1+(m.markup||0)/100)),reflects=currentPriceReflects(m),latestBasis=latest?displayBasis(m,latest):'';
- h+=`<div class="card material-card"><div class="row between"><div><div class="title">${esc(m.name)}</div><div class="muted">${esc(m.source||'')}${m.itemNo?' · Item '+esc(m.itemNo):''}</div></div><div class="row">${m.size?`<button class="tag tag-button" onclick="openAttributeFilter('size',${JSON.stringify(m.size)})">${esc(m.size)}</button>`:''}${m.material?`<button class="tag tag-button" onclick="openAttributeFilter('material',${JSON.stringify(m.material)})">${esc(m.material)}</button>`:''}${m.category?`<button class="tag tag-button" onclick="openAttributeFilter('category',${JSON.stringify(m.category)})">${esc(m.category)}</button>`:''}</div></div><div class="row between"><div>${latest?`<div class="small muted">Purchased<span style="margin:0 8px">•</span>${esc(formatDateMDY(latest.date))}<span style="margin:0 8px">•</span>${esc(displayBasis(m,latest))}</div>`:`<div class="small muted">No purchase recorded yet</div>`}</div><div class="right"><div class="price">${money(cost)} <span class="price-unit">/ ${esc(m.standardUnit||baseLabel(m))}</span></div>${m.source==='Rio Grande'&&m.refreshedAt?`<div class="small muted" style="margin-top:3px">${esc(formatDateMDY(m.refreshedAt.slice(0,10)))}</div>`:''}</div></div><div class="material-actions"><button class="btn primary" onclick="startSale('${m.id}')">Sell</button><button class="btn" onclick="openHistory('${m.id}')">Purchase</button><button class="btn" onclick="editItem('${m.id}')">Edit</button><button type="button" class="btn" onclick="openQr('${esc(m.id)}')">QR</button><button type="button" class="btn danger" data-delete-material-id="${esc(m.id)}">Delete</button><span class="spacer"></span>${m.source==='Rio Grande'?`<button type="button" class="btn refresh-btn" title="Refresh Rio Grande public price" onclick="refreshRio('${m.id}')">Refresh</button>`:''}</div></div>`});
+ h+=`<article class="card material-card" role="group" tabindex="0" aria-label="Material: ${esc(m.name)}. Press Enter to edit." onclick="if(!event.target.closest('button,a,input,select,textarea,[role=button]'))editItem('${esc(m.id)}')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();editItem('${esc(m.id)}')}"><div class="row between"><div><div class="title">${esc(m.name)}</div><div class="muted">${esc(m.source||'')}${m.itemNo?' · Item '+esc(m.itemNo):''}</div></div><div class="row">${m.size?`<button class="tag tag-button" onclick="openAttributeFilter('size',${JSON.stringify(m.size)})">${esc(m.size)}</button>`:''}${m.material?`<button class="tag tag-button" onclick="openAttributeFilter('material',${JSON.stringify(m.material)})">${esc(m.material)}</button>`:''}${m.category?`<button class="tag tag-button" onclick="openAttributeFilter('category',${JSON.stringify(m.category)})">${esc(m.category)}</button>`:''}</div></div><div class="material-summary-row"><div class="material-actions"><button class="btn primary" onclick="startSale('${esc(m.id)}')">Sell</button><button type="button" class="btn" onclick="openQr('${esc(m.id)}')">QR</button><button class="btn material-log-btn" onclick="openHistory('${esc(m.id)}')">Log</button></div><div class="material-price-block"><div class="price">${money(cost)} <span class="price-unit">/ ${esc(m.standardUnit||baseLabel(m))}</span></div><div class="small muted">${formatDateMDY(m.currentCostUpdatedAt||latest?.date||'')||'—'}</div></div></div></article>`});
  document.getElementById('app').innerHTML=h;
+ orderMaterialCardAttributes();
+ document.querySelectorAll('.material-card .refresh-btn').forEach(button=>button.remove());
+}
+function orderMaterialCardAttributes(){
+ const rank={material:0,size:1,category:2};
+ document.querySelectorAll('.material-card').forEach(card=>{
+  const row=card.querySelector('.row.between > .row');if(!row)return;
+  const tags=[...row.querySelectorAll('.tag-button')];
+  tags.sort((a,b)=>{
+   const type=button=>button.getAttribute('onclick')?.match(/openAttributeFilter\('([^']+)'/)?.[1];
+   return (rank[type(a)]??99)-(rank[type(b)]??99);
+  }).forEach(tag=>row.appendChild(tag));
+ });
 }
 function openFilterMenu(){
   const current=window.findSearch||'';
@@ -329,7 +874,6 @@ function openFilterMenu(){
         <div class="row between">
           <div>
             <div class="title">Find</div>
-            <div class="muted">Search by item name, category, material, size, or item number.</div>
           </div>
           <button type="button" class="btn" onclick="closeModal()">Close</button>
         </div>
@@ -411,7 +955,7 @@ function openAttributeFilter(type,value){
 
 function currentPriceReflects(m){if(m.measureType==='length')return m.standardUnit==='ft'?`1'`:m.standardUnit==='mm'?`1 mm`:m.standardUnit==='cm'?`1 cm`:`1"`;if(m.measureType==='area')return m.standardUnit==='sq ft'?`1' × 1'`:m.standardUnit==='sq cm'?`1 cm × 1 cm`:m.standardUnit==='sq mm'?`1 mm × 1 mm`:`1" × 1"`;if(m.measureType==='weight')return unitName('weight',m.standardUnit)==='ounces'?`1 oz`:unitName('weight',m.standardUnit)==='troy oz'?`1 ozt`:unitName('weight',m.standardUnit)==='lb'?`1 lb`:`1 g`;return m.standardUnit==='pair'?`1 pair`:`1 each`}
 
-function choiceList(key){return state.choiceLists[{category:'categories',material:'materials',size:'sizes'}[key]]||[]}
+function choiceList(key){return state.choiceLists[{category:'categories',material:'materials',size:'sizes',supplier:'suppliers'}[key]]||[]}
 function choiceOptions(key,current){
   const vals=choiceList(key).slice();
   if(current && !vals.includes(current)) vals.unshift(current);
@@ -419,43 +963,55 @@ function choiceOptions(key,current){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-choice-action]');if(b){const key=b.dataset.choiceKey;const value=JSON.parse(b.dataset.choiceValue);if(b.dataset.choiceAction==='edit')editChoice(key,value);else if(b.dataset.choiceAction==='delete')deleteChoice(key,value);return;}const saveBtn=e.target.closest('[data-choice-save]');if(saveBtn){const key=saveBtn.dataset.choiceKey;const value=JSON.parse(saveBtn.dataset.choiceValue);saveChoiceEdit(key,value);return;}});
 function manageChoices(key){
-  const label={category:'Categories',material:'Materials',size:'Sizes'}[key];
+  const label={category:'Categories',material:'Materials',size:'Sizes',supplier:'Suppliers'}[key];
   const list=choiceList(key);
-  const rows=list.length?list.map(v=>{const safe=esc(JSON.stringify(v));return `<div class="row between" style="padding:9px 0;border-bottom:1px solid #ddd;gap:8px"><span style="flex:1">${esc(v)}</span><button type="button" class="btn" data-choice-action="edit" data-choice-key="${key}" data-choice-value='${safe}'>Edit</button><button type="button" class="btn danger" data-choice-action="delete" data-choice-key="${key}" data-choice-value='${safe}'>Delete</button></div>`}).join(''):`<div class="muted">No saved ${label.toLowerCase()} choices.</div>`;
-  document.getElementById('modal').innerHTML=`<div class="modal"><div class="modalbox"><div class="row between"><div><div class="title">Manage ${label}</div><div class="muted">Edit changes the spelling everywhere this choice is currently used. Delete removes the choice from the Add/Edit dropdown; existing items keep their saved value.</div></div><button type="button" class="btn" onclick="closeModal()">Close</button></div><div style="margin-top:12px">${rows}</div></div></div>`;
+  const rows=list.length?list.map(v=>{const safe=esc(JSON.stringify(v)),name=`<button type="button" class="choice-name" data-choice-action="edit" data-choice-key="${key}" data-choice-value='${safe}'>${esc(v)}</button>`;return `<div class="row between" style="padding:9px 0;border-bottom:1px solid #ddd;gap:8px">${name}<button type="button" class="btn danger" data-choice-action="delete" data-choice-key="${key}" data-choice-value='${safe}'>Delete</button></div>`}).join(''):`<div class="muted">No saved ${label.toLowerCase()} choices.</div>`;
+  document.getElementById('modal').innerHTML=`<div class="modal"><div class="modalbox"><div class="row between"><div><div class="title">Manage ${label}</div></div><button type="button" class="btn" onclick="closeModal()">Close</button></div><div style="margin-top:12px">${rows}</div></div></div>`;
 }
 function editChoice(key,value){
-  const label={category:'category',material:'material',size:'size'}[key];
-  const labelTitle={category:'Category',material:'Material',size:'Size'}[key];
-  const safeValue=esc(JSON.stringify(value));document.getElementById('modal').innerHTML=`<div class="modal"><div class="modalbox"><div class="row between"><div><div class="title">Edit ${labelTitle}</div><div class="muted">Change the name here and every existing item using it will be updated.</div></div><button type="button" class="btn" onclick="manageChoices('${key}')">Cancel</button></div><label style="margin-top:14px">${labelTitle}</label><input id="choiceEditInput" type="text" value="${esc(value)}" autofocus><div class="actions"><button type="button" class="btn primary" data-choice-save="1" data-choice-key="${key}" data-choice-value='${safeValue}'>Save</button></div></div></div>`;
+  const label={category:'category',material:'material',size:'size',supplier:'supplier'}[key];
+  const labelTitle={category:'Category',material:'Material',size:'Size',supplier:'Supplier'}[key];
+  const safeValue=esc(JSON.stringify(value));document.getElementById('modal').innerHTML=`<div class="modal"><div class="modalbox"><div class="row between"><div><div class="title">Edit ${labelTitle}</div></div><button type="button" class="btn" onclick="manageChoices('${key}')">Cancel</button></div><label style="margin-top:14px">${labelTitle}</label><input id="choiceEditInput" type="text" value="${esc(value)}" autofocus><div class="actions" style="justify-content:flex-end"><button type="button" class="btn primary" data-choice-save="1" data-choice-key="${key}" data-choice-value='${safeValue}'>Save</button></div></div></div>`;
   setTimeout(()=>document.getElementById('choiceEditInput')?.focus(),0);
 }
 function saveChoiceEdit(key,value){
-  const label={category:'category',material:'material',size:'size'}[key];
-  const listKey={category:'categories',material:'materials',size:'sizes'}[key];
+  const label={category:'category',material:'material',size:'size',supplier:'supplier'}[key];
+  const listKey={category:'categories',material:'materials',size:'sizes',supplier:'suppliers'}[key];
   const input=document.getElementById('choiceEditInput');
   const newValue=(input?.value||'').trim();
   if(!newValue){alert(`The ${label} cannot be blank.`);return;}
+  if(key==='supplier'&&isManualSupplier(newValue)){alert('Other and Other / Manual are reserved supplier choices.');return;}
   if(newValue===value){manageChoices(key);return;}
   const list=state.choiceLists[listKey]||[];
   if(list.some(v=>v!==value && String(v).toLowerCase()===newValue.toLowerCase())){alert(`That ${label} already exists. Choose a different name.`);return;}
-  state.materials.forEach(m=>{
-    if(String(m[key]||'').trim()===value)m[key]=newValue;
-  });
+  if(key==='supplier'){
+    state.materials.forEach(m=>{
+      if(String(m.source||'').trim()===value)m.source=newValue;
+      (m.supplierOffers||[]).forEach(offer=>{if(String(offer.supplierName||'').trim()===value)offer.supplierName=newValue});
+    });
+  }else state.materials.forEach(m=>{if(String(m[key]||'').trim()===value)m[key]=newValue});
   state.choiceLists[listKey]=list.map(v=>v===value?newValue:v).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));
   save();
   manageChoices(key);
   render();
 }
 function deleteChoice(key,value){
-  const listKey={category:'categories',material:'materials',size:'sizes'}[key];
+  const listKey={category:'categories',material:'materials',size:'sizes',supplier:'suppliers'}[key];
   state.choiceLists[listKey]=(state.choiceLists[listKey]||[]).filter(v=>v!==value);
   save();
   manageChoices(key);
 }
 
-function addItem(){let m=editingId?state.materials.find(x=>x.id===editingId):null;let rio=m?.source==='Rio Grande';let t=m?.measureType||'length';let units=Object.keys(unitDefs[t]||{});document.getElementById('app').innerHTML=`<div class="card"><div class="row between"><div><div class="title">${m?'Edit':'Add'} Material</div><div class="muted">Define the material once. Each purchase can have its own dimensions and units.</div></div><button type="button" class="btn" onclick="editingId=null;currentTab='materials';render()">Cancel</button></div><label>Material name</label><input id="n" value="${esc(m?.name||'')}" placeholder="e.g. Copper Sheet"><div><div><label>Supplier</label><select id="src" ${m?'disabled':''} onchange="toggleItemNumberField();toggleFirstPurchase()"><option value="Rio Grande" ${(!m||m.source==='Rio Grande')?'selected':''}>Rio Grande</option><option value="Other / Manual" ${m?.source==='Other / Manual'?'selected':''}>Other / Manual</option></select></div></div><div class="supplier-item-stack"><div id="itemNumberWrap" style="${(!m||m.source==='Rio Grande')?'':'display:none'}"><label>Item number</label><input id="ino" value="${esc(m?.itemNo||'')}" placeholder="Rio Grande item number"></div></div><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:12px"><div><label>Size</label><select id="sizeSelect" onchange="toggleAttributeInput('size')"><option value="">Select a size...</option>${choiceOptions('size',m?.size)}<option value="__new__">+ Add new size</option></select><div id="newSizeWrap" style="${m?.size&&![...new Set(state.materials.map(x=>(x.size||'').trim()).filter(Boolean))].includes(m.size)?'':'display:none'};margin-top:8px"><input id="sizeNew" value="${m?.size&&![...new Set(state.materials.map(x=>(x.size||'').trim()).filter(Boolean))].includes(m.size)?esc(m.size):''}" placeholder="Enter new size"></div><button type="button" class="btn small" style="margin-top:6px" onclick="manageChoices('size')">Edit sizes</button></div><div><label>Material</label><select id="matSelect" onchange="toggleAttributeInput('mat')"><option value="">Select a material...</option>${choiceOptions('material',m?.material)}<option value="__new__">+ Add new material</option></select><div id="newMaterialWrap" style="${m?.material&&![...new Set(state.materials.map(x=>(x.material||'').trim()).filter(Boolean))].includes(m.material)?'':'display:none'};margin-top:8px"><input id="matNew" value="${m?.material&&![...new Set(state.materials.map(x=>(x.material||'').trim()).filter(Boolean))].includes(m.material)?esc(m.material):''}" placeholder="Enter new material"></div><button type="button" class="btn small" style="margin-top:6px" onclick="manageChoices('material')">Edit materials</button></div><div><label>Category</label><select id="catSelect" onchange="toggleCategoryInput()"><option value="">Select a category...</option>${choiceOptions('category',m?.category)}<option value="__new__">+ Add new category</option></select><div id="newCategoryWrap" style="${m?.category&&![...new Set(state.materials.map(x=>(x.category||'').trim()).filter(Boolean))].includes(m.category)?'':'display:none'};margin-top:8px"><input id="catNew" value="${m?.category&&![...new Set(state.materials.map(x=>(x.category||'').trim()).filter(Boolean))].includes(m.category)?esc(m.category):''}" placeholder="Enter new category"></div><button type="button" class="btn small" style="margin-top:6px" onclick="manageChoices('category')">Edit categories</button></div></div><div class="grid measurement-pair"><div><label>Measurement type</label><select id="mt" onchange="rerenderMeasurementFields();toggleFirstPurchase()"><option value="length" ${t==='length'?'selected':''}>Length</option><option value="area" ${t==='area'?'selected':''}>Area</option><option value="quantity" ${t==='quantity'?'selected':''}>Quantity / Pieces</option><option value="weight" ${t==='weight'?'selected':''}>Weight</option></select></div><div><label>Standard unit</label><select id="su">${units.map(u=>`<option value="${u}" ${(m?.standardUnit||defaultStandard(t))===u?'selected':''}>${esc(unitName(t,u))}</option>`).join('')}</select></div></div><div id="measureExplain" class="notice">Purchases will be converted to the selected standard unit for cost comparison.</div>${m?(!rio?`<div id="manualCostBlock"><label>Current manual cost (optional)</label><input id="cost" type="number" step="0.0001" value="${m?.currentCost??''}" oninput="updateMaterialPricePreview()"><div class="muted">A new purchase will replace this with the newest normalized purchase cost.</div></div>`:''):`<div id="firstPurchaseSection" class="notice" style="margin-top:12px"><b>First purchase</b><div class="muted" style="margin:4px 0 8px">Use this to create the first Purchase History entry. The newest purchase becomes Current Cost automatically.</div><div id="firstPurchaseFields">${firstPurchaseFields(t)}</div></div>`}<div class="actions" style="justify-content:flex-end;margin-top:18px"><button type="button" class="btn primary" onclick="saveItem()">Save</button></div></div>`;updateMaterialPricePreview()}
+function addItem(){let m=editingId?state.materials.find(x=>x.id===editingId):null;let rio=m?.source==='Rio Grande';let t=m?.measureType||'length';let units=Object.keys(unitDefs[t]||{});document.getElementById('app').innerHTML=`<div class="card"><div class="row between"><div><div class="title">${m?'Edit':'Add'} Material</div></div>${m?`<button type="button" class="btn danger" onclick="deleteMaterial('${esc(m.id)}')">Delete</button>`:''}</div><label>Material name</label><input id="n" value="${esc(m?.name||'')}" placeholder="e.g. Copper Sheet"><div><div><label>Supplier</label><select id="src" ${m?'disabled':''} onchange="toggleItemNumberField();toggleFirstPurchase()"><option value="Rio Grande" ${(!m||m.source==='Rio Grande')?'selected':''}>Rio Grande</option><option value="Other" ${m?.source==='Other'?'selected':''}>Other</option></select></div></div><div class="supplier-item-stack"><div id="itemNumberWrap" style="${(!m||m.source==='Rio Grande')?'':'display:none'}"><label>Item number</label><input id="ino" value="${esc(m?.itemNo||'')}" placeholder="Rio Grande item number"></div><div id="productUrlWrap" style="${(!m||m.source==='Rio Grande')?'':'display:none'}"><label for="productUrl">Rio Grande product page URL</label><input id="productUrl" type="url" inputmode="url" value="${esc(m?.productUrl||'')}" placeholder="https://www.riogrande.com/product/…"></div></div><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:12px"><div><label>Size</label><select id="sizeSelect" onchange="toggleAttributeInput('size')"><option value="">Select a size...</option>${choiceOptions('size',m?.size)}<option value="__new__">+ Add new size</option></select><div id="newSizeWrap" style="${m?.size&&![...new Set(state.materials.map(x=>(x.size||'').trim()).filter(Boolean))].includes(m.size)?'':'display:none'};margin-top:8px"><input id="sizeNew" value="${m?.size&&![...new Set(state.materials.map(x=>(x.size||'').trim()).filter(Boolean))].includes(m.size)?esc(m.size):''}" placeholder="Enter new size"></div><button type="button" class="btn small" style="margin-top:6px" onclick="manageChoices('size')">Edit sizes</button></div><div><label>Material</label><select id="matSelect" onchange="toggleAttributeInput('mat')"><option value="">Select a material...</option>${choiceOptions('material',m?.material)}<option value="__new__">+ Add new material</option></select><div id="newMaterialWrap" style="${m?.material&&![...new Set(state.materials.map(x=>(x.material||'').trim()).filter(Boolean))].includes(m.material)?'':'display:none'};margin-top:8px"><input id="matNew" value="${m?.material&&![...new Set(state.materials.map(x=>(x.material||'').trim()).filter(Boolean))].includes(m.material)?esc(m.material):''}" placeholder="Enter new material"></div><button type="button" class="btn small" style="margin-top:6px" onclick="manageChoices('material')">Edit materials</button></div><div><label>Category</label><select id="catSelect" onchange="toggleCategoryInput()"><option value="">Select a category...</option>${choiceOptions('category',m?.category)}<option value="__new__">+ Add new category</option></select><div id="newCategoryWrap" style="${m?.category&&![...new Set(state.materials.map(x=>(x.category||'').trim()).filter(Boolean))].includes(m.category)?'':'display:none'};margin-top:8px"><input id="catNew" value="${m?.category&&![...new Set(state.materials.map(x=>(x.category||'').trim()).filter(Boolean))].includes(m.category)?esc(m.category):''}" placeholder="Enter new category"></div><button type="button" class="btn small" style="margin-top:6px" onclick="manageChoices('category')">Edit categories</button></div></div><div class="grid measurement-pair"><div><label>Measurement type</label><select id="mt" onchange="rerenderMeasurementFields();toggleFirstPurchase()"><option value="length" ${t==='length'?'selected':''}>Length</option><option value="area" ${t==='area'?'selected':''}>Area</option><option value="quantity" ${t==='quantity'?'selected':''}>Quantity / Pieces</option><option value="weight" ${t==='weight'?'selected':''}>Weight</option></select></div><div><label>Standard unit</label><select id="su">${units.map(u=>`<option value="${u}" ${(m?.standardUnit||defaultStandard(t))===u?'selected':''}>${esc(unitName(t,u))}</option>`).join('')}</select></div></div>${m?(!rio?`<div id="manualCostBlock"><label>Current manual cost (optional)</label><input id="cost" type="number" step="0.0001" value="${m?.currentCost??''}" oninput="updateMaterialPricePreview()"></div>`:''):`<div id="firstPurchaseSection" class="notice" style="margin-top:12px"><b>First purchase</b><div id="firstPurchaseFields">${firstPurchaseFields(t)}</div></div>`}<div class="actions" style="justify-content:flex-end;margin-top:18px"><button type="button" class="btn" onclick="editingId=null;currentTab='materials';render()">Cancel</button><button type="button" class="btn primary" onclick="saveItem()">Save</button></div></div>`;updateMaterialPricePreview()}
+function orderMaterialFormFields(){
+  const materialField=document.getElementById('matSelect')?.parentElement,sizeField=document.getElementById('sizeSelect')?.parentElement,attributeGrid=materialField?.parentElement;
+  if(materialField&&sizeField&&attributeGrid===sizeField.parentElement&&attributeGrid.firstElementChild!==materialField)attributeGrid.insertBefore(materialField,sizeField);
+}
 function updateMaterialPricePreview(){
+  orderMaterialFormFields();
+  configureChoiceSelects();
+  configureSupplierFields();
+  positionEditorActions(document.getElementById('app'));
   const markup=Number(document.getElementById('markup')?.value||0);
   const cost=Number(document.getElementById('cost')?.value|| (editingId?state.materials.find(x=>x.id===editingId)?.currentCost:0) || 0);
   const price=document.getElementById('materialPriceAfterMarkup');if(price)price.textContent=money(round50(cost*(1+markup/100)));
@@ -464,21 +1020,74 @@ function updateMaterialPricePreview(){
   const type=document.getElementById('mt')?.value||m?.measureType||'length';
   const label=document.getElementById('materialUnitCostLabel');if(label)label.textContent=unitName(type,unit);const costValue=document.getElementById('materialUnitCostValue');if(costValue)costValue.textContent=money(cost);const summary=document.getElementById('materialPriceSummary');const caption=summary?.querySelector('[data-customer-price-label]');if(caption)caption.textContent=`Customer price after ${markup}% markup`;
 }
+function configureChoiceSelects(){
+  const supplier=document.getElementById('src');
+  if(supplier&&!supplier.dataset.supplierChoicesConfigured){
+      const current=editingId?state.materials.find(m=>m.id===editingId)?.source||'':'';
+      supplier.innerHTML=`<option value="" disabled hidden>Select a supplier...</option>${choiceOptions('supplier')}<option value="Other">Other</option><option value="__new__">+ Add new supplier</option>`;
+    supplier.value=current;
+    supplier.dataset.supplierChoicesConfigured='true';
+    supplier.insertAdjacentHTML('afterend',`<button type="button" class="btn small" style="margin-top:6px" onclick="manageChoices('supplier')">Edit suppliers</button><div id="newSupplierWrap" style="display:none;margin-top:8px"><label for="newSupplier">New supplier</label><input id="newSupplier" placeholder="Enter supplier name" oninput="setNewSupplierChoice(this.value)"></div>`);
+  }
+  [['sizeSelect','Select a size...'],['matSelect','Select a material...'],['catSelect','Select a category...']].forEach(([id,label])=>{
+    const select=document.getElementById(id);
+    if(!select)return;
+    let placeholder=[...select.options].find(option=>option.textContent===label);
+    const value=select.value;
+    if(placeholder){placeholder.hidden=true;placeholder.disabled=true}
+    else{
+      placeholder=document.createElement('option');
+      placeholder.value='';placeholder.textContent=label;placeholder.hidden=true;placeholder.disabled=true;
+      select.insertBefore(placeholder,select.firstChild);
+    }
+    if(value)select.value=value;
+  });
+}
+function setNewSupplierChoice(value){
+  const select=document.getElementById('src'),wrap=document.getElementById('newSupplierWrap');
+  if(!select||!wrap)return;
+  const name=String(value||'').trim();
+  wrap.style.display='block';
+  const prior=select.querySelector('[data-new-supplier-choice]');
+  if(prior)prior.remove();
+  if(name){
+    const option=document.createElement('option');
+    option.value=name;option.textContent=name;option.dataset.newSupplierChoice='true';
+    select.appendChild(option);select.value=name;
+  }else if(select.value!=='__new__')select.value='__new__';
+}
 function refreshMaterialPricePreview(){updateMaterialPricePreview();const label=document.getElementById('materialUnitCostLabel');if(label)label.textContent+=' · Refreshed just now';}
-function firstPurchaseFields(t){let d=new Date().toISOString().slice(0,10);let src=document.getElementById('src')?.value||'Rio Grande';let where=src==='Other / Manual'?`<label>Where</label><input id="fpwhere" placeholder="Etsy, local store, etc.">`:'';let common=`<div class="grid"><div><label>Purchase date</label><input id="fpd" type="date" value="${d}"></div><div><label>Total paid</label><input id="fpp" type="number" step="0.01" placeholder="30.00"></div></div>${where}<label>Notes (optional)</label><input id="fpnotes" placeholder="Seller, shop, URL, etc.">`;if(t==='area')return purchaseFieldsWithPrefix(t)+common;if(t==='length'||t==='weight'||t==='quantity')return purchaseFieldsWithPrefix(t)+common;return common}
-function purchaseFieldsWithPrefix(t){if(t==='area')return `<div class="grid area-purchase-pair"><div><label>Length</label><input id="fpl" type="number" step="0.0001" placeholder="6"></div><div><label>Length unit</label><select id="fplu">${['in','ft','mm','cm'].map(u=>`<option value="${u}">${unitName('length',u)}</option>`).join('')}</select></div><div><label>Width</label><input id="fpw" type="number" step="0.0001" placeholder="12"></div><div><label>Width unit</label><select id="fpwu">${['in','ft','mm','cm'].map(u=>`<option value="${u}">${unitName('length',u)}</option>`).join('')}</select></div></div>`;let type=t==='weight'?'weight':t==='quantity'?'quantity':'length';let units=Object.keys(unitDefs[type]);return `<div class="grid amount-unit-pair"><div><label>${t==='quantity'?'Quantity purchased':'Amount purchased'}</label><input id="fpa" type="number" step="0.0001" placeholder="${t==='quantity'?'100':'5'}"></div><div><label>Unit</label><select id="fpu">${units.map(u=>`<option value="${u}">${unitName(type,u)}</option>`).join('')}</select></div></div>`}
-function toggleItemNumberField(){let s=document.getElementById('src'),w=document.getElementById('itemNumberWrap');if(s&&w)w.style.display=s.value==='Rio Grande'?'':'none'}
+function firstPurchaseFields(t){let d=new Date().toISOString().slice(0,10);let common=`<div class="grid"><div><label>Purchase date</label><input id="fpd" type="date" value="${d}"></div><div><label>Total paid</label><input id="fpp" type="number" step="0.01" placeholder="30.00"></div></div><label>Notes (optional)</label><input id="fpnotes" placeholder="Seller or purchase notes">`;let purchase=t==='area'?`<div class="grid first-purchase-area-row"><div><label for="fpl">Length</label><input id="fpl" type="number" step="0.0001" placeholder="6"></div><div><label for="fplu">Unit</label><select id="fplu" aria-label="Length unit">${['in','ft','mm','cm'].map(u=>`<option value="${u}">${unitName('length',u)}</option>`).join('')}</select></div><div><label for="fpw">Width</label><input id="fpw" type="number" step="0.0001" placeholder="12"></div><div><label for="fpwu">Unit</label><select id="fpwu" aria-label="Width unit">${['in','ft','mm','cm'].map(u=>`<option value="${u}">${unitName('length',u)}</option>`).join('')}</select></div></div>`:(()=>{let type=t==='weight'?'weight':t==='quantity'?'quantity':'length',units=Object.keys(unitDefs[type]);return `<div class="grid amount-unit-pair"><div><label for="fpa">Amount</label><input id="fpa" type="number" step="0.0001" placeholder="${type==='quantity'?'100':'5'}"></div><div><label>Unit</label><select id="fpu">${units.map(u=>`<option value="${u}">${unitName(type,u)}</option>`).join('')}</select></div></div>`})();return purchase+common}
+function configureSupplierFields(){
+  const itemNumber=document.getElementById('itemNumberWrap'),productUrl=document.getElementById('productUrlWrap');
+  if(itemNumber){
+    itemNumber.style.display='block';
+    const label=itemNumber.querySelector('label'),input=itemNumber.querySelector('input');
+    if(label)label.textContent='Item number';
+    if(input)input.placeholder='Item number';
+  }
+  if(productUrl){
+    productUrl.style.display='block';
+    const label=productUrl.querySelector('label'),input=productUrl.querySelector('input');
+    if(label)label.textContent='Url';
+    if(input)input.placeholder='https://supplier.example/product/…';
+  }
+}
+function toggleItemNumberField(){configureSupplierFields();const select=document.getElementById('src'),newSupplier=document.getElementById('newSupplierWrap');if(newSupplier)newSupplier.style.display=select?.value==='__new__'?'block':'none'}
 function toggleCategoryInput(){let sel=document.getElementById('catSelect'),wrap=document.getElementById('newCategoryWrap'),inp=document.getElementById('catNew');if(!sel||!wrap)return;let isNew=sel.value==='__new__';wrap.style.display=isNew?'block':'none';if(isNew&&inp)inp.focus()}
 function toggleAttributeInput(type){let ids=type==='mat'?['matSelect','newMaterialWrap','matNew']:['sizeSelect','newSizeWrap','sizeNew'];let sel=document.getElementById(ids[0]),wrap=document.getElementById(ids[1]),inp=document.getElementById(ids[2]);if(!sel||!wrap)return;let isNew=sel.value==='__new__';wrap.style.display=isNew?'block':'none';if(isNew&&inp)inp.focus()}
 function toggleFirstPurchase(){let m=editingId?state.materials.find(x=>x.id===editingId):null;if(m)return;let t=document.getElementById('mt')?.value,box=document.getElementById('firstPurchaseFields');if(box)box.innerHTML=firstPurchaseFields(t)}
 
 function defaultStandard(t){return ({length:'in',area:'sq in',quantity:'each',weight:'g'})[t]}
-function rerenderMeasurementFields(){let t=document.getElementById('mt').value;let su=document.getElementById('su');su.innerHTML=Object.keys(unitDefs[t]).map(u=>`<option value="${u}">${esc(unitName(t,u))}</option>`).join('');su.value=defaultStandard(t);document.getElementById('measureExplain').textContent=`Purchases will be converted to ${unitName(t,su.value)} for cost comparison. You can enter each purchase in a different unit.`}
-function saveItem(){let name=document.getElementById('n').value.trim();if(!name)return alert('Enter a material name.');let old=editingId&&state.materials.find(x=>x.id===editingId);let m=old||{id:uid(),purchases:[]};m.name=name;m.source=old?.source||document.getElementById('src').value;m.category=(document.getElementById('catSelect').value==='__new__'?document.getElementById('catNew')?.value:document.getElementById('catSelect').value||'').trim();m.material=(document.getElementById('matSelect').value==='__new__'?document.getElementById('matNew')?.value:document.getElementById('matSelect').value||'').trim();m.size=(document.getElementById('sizeSelect').value==='__new__'?document.getElementById('sizeNew')?.value:document.getElementById('sizeSelect').value||'').trim();
+function rerenderMeasurementFields(){let t=document.getElementById('mt').value;let su=document.getElementById('su');su.innerHTML=Object.keys(unitDefs[t]).map(u=>`<option value="${u}">${esc(unitName(t,u))}</option>`).join('');su.value=defaultStandard(t)}
+function saveItem(){let name=document.getElementById('n').value.trim();if(!name)return alert('Enter a material name.');let old=editingId&&state.materials.find(x=>x.id===editingId);const source=old?.source||document.getElementById('src').value,productUrlValue=document.getElementById('productUrl')?.value.trim()||'',productUrl=source==='Rio Grande'?rioGrandeProductUrl(productUrlValue):safeWebUrl(productUrlValue);if(productUrlValue&&!productUrl)return alert(source==='Rio Grande'?'Enter an HTTPS Rio Grande product page URL.':'Enter a valid HTTPS supplier product page URL.');if(!old&&Number(document.getElementById('fpp')?.value)>0&&!validAttachmentLinks(attachmentLinks(document.getElementById('fpattachments')?.value)))return alert('Attachment links must be valid HTTPS URLs, one per line.');let m=old||{id:uid(),purchases:[]};m.name=name;m.source=source;m.productUrl=productUrl?.href||'';m.category=(document.getElementById('catSelect').value==='__new__'?document.getElementById('catNew')?.value:document.getElementById('catSelect').value||'').trim();m.material=(document.getElementById('matSelect').value==='__new__'?document.getElementById('matNew')?.value:document.getElementById('matSelect').value||'').trim();m.size=(document.getElementById('sizeSelect').value==='__new__'?document.getElementById('sizeNew')?.value:document.getElementById('sizeSelect').value||'').trim();
+  if(m.source==='__new__'||!m.source)return alert('Select a supplier or enter a new supplier name.');
+  if(m.source!=='Rio Grande'&&document.getElementById('cost'))m.currentCost=Number(document.getElementById('cost').value||m.currentCost||0);
   [['category',m.category,'categories'],['material',m.material,'materials'],['size',m.size,'sizes']].forEach(([key,value,listKey])=>{if(value&&!state.choiceLists[listKey].includes(value))state.choiceLists[listKey].push(value);});
+  if(!state.choiceLists.suppliers.includes(m.source))state.choiceLists.suppliers.push(m.source);
   ['categories','materials','sizes'].forEach(k=>state.choiceLists[k].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'})));
-  m.itemNo=m.source==='Rio Grande'?document.getElementById('ino').value.trim():'';m.measureType=document.getElementById('mt').value;m.standardUnit=document.getElementById('su').value;m.markup=Number(document.getElementById('markup')?.value||old?.markup||0);if(m.source==='Other / Manual')m.currentCost=Number(document.getElementById('cost')?.value||m.currentCost||0);if(!old){let fp=document.getElementById('fpp');if(fp&&Number(fp.value)>0){let p=readFirstPurchase(m);let base=baseAmount(p,m);if(!(base>0))return alert('Enter valid first-purchase dimensions/quantity.');p.unitCost=p.paid/base;m.purchases.push(p);m.currentCost=p.unitCost;m.costRepresents=displayBasis(m,p);m.currentCostBasisUnit=unitName(m.measureType,m.standardUnit)}}if(!old)state.materials.unshift(m);save();editingId=null;currentTab='materials';window.activeFindSearch='';window.findSearch='';render()}
-function readFirstPurchase(m){let p={date:document.getElementById('fpd').value,paid:Number(document.getElementById('fpp').value||0),where:document.getElementById('fpwhere')?.value.trim()||'',notes:document.getElementById('fpnotes').value.trim()};if(m.measureType==='area'){p.length=Number(document.getElementById('fpl').value);p.lengthUnit=document.getElementById('fplu').value;p.width=Number(document.getElementById('fpw').value);p.widthUnit=document.getElementById('fpwu').value}else if(m.measureType==='quantity'){p.quantity=Number(document.getElementById('fpa').value);p.unit=document.getElementById('fpu').value}else{p.amount=Number(document.getElementById('fpa').value);p.unit=document.getElementById('fpu').value}return p}
+  m.itemNo=document.getElementById('ino')?.value.trim()||'';m.measureType=document.getElementById('mt').value;m.standardUnit=document.getElementById('su').value;m.markup=Number(document.getElementById('markup')?.value||old?.markup||0);if(isManualSupplier(m.source))m.currentCost=Number(document.getElementById('cost')?.value||m.currentCost||0);if(!old){let fp=document.getElementById('fpp');if(fp&&Number(fp.value)>0){let p=readFirstPurchase(m);let base=baseAmount(p,m);if(!validPurchaseItemCount(p.itemCount)||!(base>0))return alert('Enter a whole number of units and valid first-purchase dimensions/quantity.');p.unitCost=p.paid/base;m.purchases.push(p);m.currentCost=p.unitCost;m.currentCostUpdatedAt=p.date;m.costRepresents=displayBasis(m,p);m.currentCostBasisUnit=unitName(m.measureType,m.standardUnit)}}if(!old)state.materials.unshift(m);save();editingId=null;currentTab='materials';window.activeFindSearch='';window.findSearch='';render()}
+function readFirstPurchase(m){let p={date:document.getElementById('fpd').value,recordedAt:new Date().toISOString(),paid:Number(document.getElementById('fpp').value||0),itemCount:1,where:document.getElementById('fpwhere')?.value.trim()||'',notes:document.getElementById('fpnotes').value.trim(),attachments:attachmentLinks(document.getElementById('fpattachments')?.value)};if(m.measureType==='area'){p.length=Number(document.getElementById('fpl').value);p.lengthUnit=document.getElementById('fplu').value;p.width=Number(document.getElementById('fpw').value);p.widthUnit=document.getElementById('fpwu').value}else if(m.measureType==='quantity'){p.quantity=Number(document.getElementById('fpa').value);p.unit=document.getElementById('fpu').value}else{p.amount=Number(document.getElementById('fpa').value);p.unit=document.getElementById('fpu').value}return p}
 
 function editItem(id){editingId=id;addItem()}
 function delItem(id){
@@ -493,32 +1102,117 @@ function delItem(id){
   save();
   render();
 }
-function refreshRio(id,rerender=true){
+function purchaseUpdateDetails(m){
+  const purchase=sortedPurchases(m)[0];
+  if(!purchase)return `Material: ${m.name}\nItem number: ${m.itemNo||'not recorded'}\nProduct page: ${m.productUrl||'not saved'}\nNo purchase details are recorded yet.`;
+  const count=purchaseItemCount(purchase);
+  return [
+    `Material: ${m.name}`,
+    `Rio Grande item number: ${m.itemNo||'not recorded'}`,
+    `Material size: ${m.size||'not recorded'}`,
+    `Product page: ${m.productUrl||'not saved'}`,
+    `Units in pack: ${count}`,
+    `Material per unit: ${purchaseUnitBasis(m,purchase)}`,
+    `Last purchase total: ${money(purchase.paid)}`,
+    `Last recorded unit cost: ${money(purchase.unitCost)} / ${unitName(m.measureType,m.standardUnit)}`
+  ].join('\n');
+}
+function updateRioProduct(id){
   const m=state.materials.find(x=>x.id===id);
-  if(!m)return false;
-  m.refreshedAt=new Date().toISOString();
-  m.refreshStatus='Price refresh recorded';
-  // The live Rio Grande connection is not yet available in this prototype.
-  // Keep the current cost unchanged, but record that this material was refreshed.
-  if(rerender){save();render();}
-  return true;
+  if(!m)return;
+  if(m.source!=='Rio Grande')return alert('This component uses a manual material price. Update it from the material purchase history.');
+  const productUrl=rioGrandeProductUrl(m.productUrl),purchase=sortedPurchases(m)[0];
+  document.getElementById('modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="row between"><div><div class="title">Update ${esc(m.name)}</div></div><button type="button" class="btn" onclick="closeModal()">Close</button></div><label for="rioProductUrl">Rio Grande product page URL</label><input id="rioProductUrl" type="url" inputmode="url" value="${esc(m.productUrl||'')}" placeholder="https://www.riogrande.com/product/…"><div class="actions"><button type="button" class="btn primary" onclick="saveRioProductUrl('${esc(m.id)}')">Save link</button>${productUrl?`<a class="btn" href="${esc(productUrl.href)}" target="_blank" rel="noopener noreferrer">Open Rio Grande page</a>`:''}</div><div class="card"><div class="title">Last recorded purchase</div><div class="muted" style="white-space:pre-line;margin-top:8px">${esc(purchaseUpdateDetails(m))}</div><div class="actions"><button type="button" class="btn" onclick="copyRioPurchaseDetails('${esc(m.id)}')">Copy details</button><button type="button" class="btn primary" onclick="recordRioPrice('${esc(m.id)}')">Record current price</button></div></div></div></div>`;
+}
+function refreshRio(id){updateRioProduct(id)}
+function saveRioProductUrl(id){
+  const m=state.materials.find(x=>x.id===id),value=document.getElementById('rioProductUrl')?.value.trim()||'';
+  if(!m)return;
+  const url=rioGrandeProductUrl(value);
+  if(value&&!url)return alert('Enter an HTTPS Rio Grande product page URL.');
+  m.productUrl=url?.href||'';
+  save();updateRioProduct(id);
+}
+async function copyRioPurchaseDetails(id){
+  const m=state.materials.find(x=>x.id===id);if(!m)return;
+  try{
+    await navigator.clipboard.writeText(purchaseUpdateDetails(m));
+    alert('Saved purchase details copied.');
+  }catch(error){
+    alert(`Could not copy purchase details: ${error.message}`);
+  }
+}
+function recordRioPrice(id){
+  const m=state.materials.find(x=>x.id===id);if(!m)return;
+  const latest=sortedPurchases(m)[0];
+  historyId=id;editingPurchaseIndex=null;
+  renderPurchaseEditor({...latest,date:new Date().toISOString().slice(0,10),paid:'',where:'',notes:'',attachments:[]});
 }
 
-function openHistory(id){historyId=id;let m=state.materials.find(x=>x.id===id);document.getElementById('modal').innerHTML=`<div class="modal"><div class="modalbox"><div class="row between"><div><div class="title">Purchase History</div><div class="muted">${esc(m.name)} · ${typeLabel(m.measureType)} · standard: ${esc(unitName(m.measureType,m.standardUnit))}</div></div><div class="row" style="gap:6px"><button type="button" class="btn primary purchase-add-icon" aria-label="Add purchase" title="Add purchase" onclick="addPurchase()">+</button><button type="button" class="btn" onclick="closeModal()">Close</button></div></div><div class="notice" style="margin-top:12px">Every purchase keeps its original dimensions and units. The app converts it to ${esc(unitName(m.measureType,m.standardUnit))} so different purchases can be compared. The newest purchase automatically becomes the current cost.</div>${historyTable(m)}</div></div>`}
+function openHistory(id){historyId=id;let m=state.materials.find(x=>x.id===id);document.getElementById('modal').innerHTML=`<div class="modal"><div class="modalbox"><div class="row between"><div><div class="title">Purchase History</div><div class="muted">${esc(m.name)} · ${typeLabel(m.measureType)} · standard: ${esc(unitName(m.measureType,m.standardUnit))}</div></div><div class="row" style="gap:6px"><button type="button" class="btn primary purchase-add-icon" aria-label="Add purchase" title="Add purchase" onclick="addPurchase()">+</button><button type="button" class="btn" onclick="closeModal()">Close</button></div></div>${historyTable(m)}</div></div>`}
 function purchaseDateValue(p){const t=Date.parse(p?.date||'');return Number.isNaN(t)?-Infinity:t}
 function formatDateMDY(v){if(!v)return '';let d=new Date(v+'T00:00:00');if(Number.isNaN(d.getTime()))d=new Date(v);if(Number.isNaN(d.getTime()))return String(v);return `${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}/${d.getFullYear()}`}
-function sortedPurchases(m){return (m.purchases||[]).slice().sort((a,b)=>purchaseDateValue(b)-purchaseDateValue(a))}
-function historyTable(m){if(!m.purchases?.length)return `<div class="card" style="margin-top:12px"><div class="muted">No purchases recorded yet.</div></div>`;const rows=sortedPurchases(m);return `<div class="muted" style="margin-top:8px">Tip: select any purchase row to edit it.</div><table class="history"><thead><tr><th>Date</th><th>Original purchase</th><th>Paid</th>${m.source==='Other / Manual'?'<th>Where</th>':''}<th>Unit price</th></tr></thead><tbody>${rows.map(p=>{const ix=(m.purchases||[]).indexOf(p);return `<tr class="purchase-history-row" role="button" tabindex="0" onclick="editPurchase(${ix})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();editPurchase(${ix})}" title="Click to edit this purchase"><td>${esc(formatDateMDY(p.date))}</td><td>${esc(displayBasis(m,p))}</td><td>${money(p.paid)}</td>${m.source==='Other / Manual'?`<td><b>${esc(p.where||'—')}</b><div class="small muted">${esc(p.notes||'')}</div></td>`:''}<td>${money(p.unitCost)} / ${esc(unitName(m.measureType,m.standardUnit))}</td></tr>`}).join('')}</tbody></table>`}
-function purchaseFields(m,p={}){let t=m.measureType;if(t==='area')return `<div class="grid area-purchase-pair"><div><label>Length</label><input id="pl" type="number" step="0.0001" value="${p.length??''}" placeholder="6"></div><div><label>Length unit</label><select id="plu">${['in','ft','mm','cm'].map(u=>`<option value="${u}" ${p.lengthUnit===u?'selected':''}>${unitName('length',u)}</option>`).join('')}</select></div><div><label>Width</label><input id="pw" type="number" step="0.0001" value="${p.width??''}" placeholder="12"></div><div><label>Width unit</label><select id="pwu">${['in','ft','mm','cm'].map(u=>`<option value="${u}" ${p.widthUnit===u?'selected':''}>${unitName('length',u)}</option>`).join('')}</select></div></div>`;if(t==='length')return `<div class="grid amount-unit-pair"><div><label>Amount purchased</label><input id="pa" type="number" step="0.0001" value="${p.amount??''}" placeholder="5"></div><div><label>Unit</label><select id="pu">${['in','ft','mm','cm'].map(u=>`<option value="${u}" ${p.unit===u?'selected':''}>${unitName('length',u)}</option>`).join('')}</select></div></div>`;if(t==='weight')return `<div class="grid amount-unit-pair"><div><label>Amount purchased</label><input id="pa" type="number" step="0.0001" value="${p.amount??''}" placeholder="10"></div><div><label>Unit</label><select id="pu">${['g','oz','ozt','lb'].map(u=>`<option value="${u}" ${p.unit===u?'selected':''}>${unitName('weight',u)}</option>`).join('')}</select></div></div>`;return `<div class="grid amount-unit-pair"><div><label>Quantity purchased</label><input id="pq" type="number" step="0.0001" value="${p.quantity??''}" placeholder="100"></div><div><label>Unit</label><select id="pu">${['each','pair'].map(u=>`<option value="${u}" ${p.unit===u?'selected':''}>${unitName('quantity',u)}</option>`).join('')}</select></div></div>`}
+function sortedPurchases(m){return (m.purchases||[]).map((purchase,index)=>({purchase,index})).sort((a,b)=>purchaseDateValue(b.purchase)-purchaseDateValue(a.purchase)||b.index-a.index).map(entry=>entry.purchase)}
+function historyTable(m){
+  const entries=[
+    ...(m.purchases||[]).map((purchase,index)=>({kind:'purchase',purchase,index,date:purchase.date||'',sortDate:purchase.date||'',sortTime:purchase.recordedAt||`${purchase.date||''}T00:00:00.000Z`,sequence:index})),
+    ...(m.supplierPriceChecks||[]).map((check,index)=>{const date=check.priceCheckedDate||String(check.importedAt||'').slice(0,10);return {kind:'price-update',check,date,sortDate:date,sortTime:check.importedAt||`${date}T00:00:00.000Z`,sequence:(m.purchases||[]).length+index}})
+  ].sort((a,b)=>{
+    const dateDifference=purchaseDateValue({date:b.sortDate})-purchaseDateValue({date:a.sortDate});
+    if(!Number.isNaN(dateDifference)&&dateDifference)return dateDifference;
+    const timeDifference=Date.parse(b.sortTime)-Date.parse(a.sortTime);
+    if(Number.isFinite(timeDifference)&&timeDifference)return timeDifference;
+    return b.sequence-a.sequence;
+  });
+  if(!entries.length)return `<div class="card" style="margin-top:12px"><div class="muted">No purchases or supplier price updates recorded yet.</div></div>`;
+  return `<div style="overflow-x:auto"><table class="history"><thead><tr><th>Date</th><th>Type</th><th>Supplier</th><th>Item / details</th><th>Price</th><th>Notes</th><th>Unit price</th></tr></thead><tbody>${entries.map(entry=>{
+    if(entry.kind==='purchase'){
+      const p=entry.purchase,supplier=p.supplierName||p.where||m.source||'—';
+      return `<tr class="purchase-history-row" role="button" tabindex="0" onclick="editPurchase(${entry.index})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();editPurchase(${entry.index})}" title="Click to edit this purchase"><td>${esc(formatDateMDY(p.date))}</td><td>*Purchase</td><td>${esc(supplier)}</td><td>${esc(purchaseUnitBasis(m,p))}</td><td>${money(p.paid)}</td><td>${esc(p.notes||'—')}</td><td>${money(p.unitCost)} / ${esc(unitName(m.measureType,m.standardUnit))}</td></tr>`;
+    }
+    const check=entry.check;
+    return `<tr><td>${esc(formatDateMDY(entry.date))}</td><td>Update</td><td>${esc(check.supplierName||'—')}</td><td></td><td>${money(check.currentPrice)}</td><td></td><td>${check.normalizedUnitCost===undefined?'—':`${money(check.normalizedUnitCost)} / ${esc(unitName(m.measureType,m.standardUnit))}`}</td></tr>`;
+  }).join('')}</tbody></table></div>`;
+}
+function purchaseFields(m,p={}){let t=m.measureType;if(t==='area')return `<div class="grid area-purchase-pair"><div><label>Length</label><input id="pl" type="number" step="0.0001" value="${p.length??''}" placeholder="6"></div><div><label>Length unit</label><select id="plu">${['in','ft','mm','cm'].map(u=>`<option value="${u}" ${p.lengthUnit===u?'selected':''}>${unitName('length',u)}</option>`).join('')}</select></div><div><label>Width</label><input id="pw" type="number" step="0.0001" value="${p.width??''}" placeholder="12"></div><div><label>Width unit</label><select id="pwu">${['in','ft','mm','cm'].map(u=>`<option value="${u}" ${p.widthUnit===u?'selected':''}>${unitName('length',u)}</option>`).join('')}</select></div></div>`;if(t==='length')return `<div class="grid amount-unit-pair"><div><label>Amount</label><input id="pa" type="number" step="0.0001" value="${p.amount??''}" placeholder="5"></div><div><label>Unit</label><select id="pu">${['in','ft','mm','cm'].map(u=>`<option value="${u}" ${p.unit===u?'selected':''}>${unitName('length',u)}</option>`).join('')}</select></div></div>`;if(t==='weight')return `<div class="grid amount-unit-pair"><div><label>Amount</label><input id="pa" type="number" step="0.0001" value="${p.amount??''}" placeholder="10"></div><div><label>Unit</label><select id="pu">${['g','oz','ozt','lb'].map(u=>`<option value="${u}" ${p.unit===u?'selected':''}>${unitName('weight',u)}</option>`).join('')}</select></div></div>`;return `<div class="grid amount-unit-pair"><div><label>Amount</label><input id="pq" type="number" step="0.0001" value="${p.quantity??''}" placeholder="100"></div><div><label>Unit</label><select id="pu">${['each','pair'].map(u=>`<option value="${u}" ${p.unit===u?'selected':''}>${unitName('quantity',u)}</option>`).join('')}</select></div></div>`}
 function addPurchase(){editingPurchaseIndex=null;renderPurchaseEditor();}
 function editPurchase(index){const m=state.materials.find(x=>x.id===historyId);if(!m||!m.purchases?.[index])return;editingPurchaseIndex=index;renderPurchaseEditor(m.purchases[index]);}
-function renderPurchaseEditor(p={}){let m=state.materials.find(x=>x.id===historyId);if(!m)return;const editing=editingPurchaseIndex!==null;document.getElementById('modal').innerHTML=`<div class="modal"><div class="modalbox"><div class="row between"><div><div class="title">${editing?'Edit Purchase':'Add Purchase'}</div><div class="muted">${esc(m.name)}</div></div><button class="btn" onclick="openHistory('${m.id}')">Back</button></div><label>Purchase date</label><input id="pd" type="date" value="${esc(p.date||new Date().toISOString().slice(0,10))}">${purchaseFields(m,p)}<label>Total paid</label><input id="pp" type="number" step="0.01" value="${p.paid??''}" placeholder="30.00">${m.source==='Other / Manual'?`<label>Where did you buy it?</label><input id="pwhere" value="${esc(p.where||'')}" placeholder="Etsy, local store, etc.">`:''}<label>Notes (optional)</label><textarea id="pnotes" placeholder="Seller name, shop, URL, etc.">${esc(p.notes||'')}</textarea><div class="calc"><b>Automatic calculation</b><div id="purchasePreview" class="muted" style="margin-top:5px">Enter the purchase amount and price to see the normalized unit cost.</div></div><div class="actions"><button class="btn primary" onclick="savePurchase()">${editing?'Save Changes':'Save Purchase'}</button></div></div></div>`;document.querySelectorAll('#modal input,#modal select').forEach(el=>el.addEventListener('input',()=>purchasePreview(m)));purchasePreview(m)}
-function purchasePreview(m){let p=readPurchaseForm(m,false),box=document.getElementById('purchasePreview');if(!box)return;let base=baseAmount(p,m),paid=Number(p.paid||0);if(!(base>0)||!(paid>=0)){box.textContent='Enter the purchase amount and total paid to calculate.';return}box.innerHTML=`${esc(displayBasis(m,p))} = ${base.toFixed(4)} ${esc(unitName(m.measureType,m.standardUnit))} · <b>${money(paid/base)} / ${esc(unitName(m.measureType,m.standardUnit))}</b>`}
-function readPurchaseForm(m,withPaid=true){let p={date:document.getElementById('pd').value,paid:withPaid?Number(document.getElementById('pp').value):Number(document.getElementById('pp')?.value||0),where:document.getElementById('pwhere')?.value.trim()||'',notes:document.getElementById('pnotes').value.trim()};if(m.measureType==='area'){p.length=Number(document.getElementById('pl').value);p.lengthUnit=document.getElementById('plu').value;p.width=Number(document.getElementById('pw').value);p.widthUnit=document.getElementById('pwu').value}else if(m.measureType==='quantity'){p.quantity=Number(document.getElementById('pq').value);p.unit=document.getElementById('pu').value}else{p.amount=Number(document.getElementById('pa').value);p.unit=document.getElementById('pu').value}return p}
-function savePurchase(){let m=state.materials.find(x=>x.id===historyId),p=readPurchaseForm(m,true),base=baseAmount(p,m);if(!(base>0)||!(p.paid>=0))return alert('Enter valid purchase dimensions/quantity and total paid.');p.unitCost=p.paid/base;m.purchases=m.purchases||[];if(editingPurchaseIndex!==null){m.purchases[editingPurchaseIndex]=p;editingPurchaseIndex=null}else m.purchases.push(p);const latest=sortedPurchases(m)[0];m.currentCost=latest.unitCost;m.costRepresents=displayBasis(m,latest);m.currentCostBasisUnit=unitName(m.measureType,m.standardUnit);save();openHistory(m.id)}
+function renderPurchaseEditor(p={}){
+  const m=state.materials.find(x=>x.id===historyId);if(!m)return;
+  document.getElementById('modal').innerHTML=`<div class="modal"><div class="modalbox"><div class="row between"><div><div class="title">${editingPurchaseIndex!==null?'Edit Purchase':'Add Purchase'}</div><div class="muted">${esc(m.name)}</div></div>${editingPurchaseIndex!==null?`<button type="button" class="btn danger" onclick="deletePurchase(${editingPurchaseIndex})">Delete</button>`:''}</div><label>Date</label><input id="pd" type="date" value="${esc(p.date||new Date().toISOString().slice(0,10))}">${purchaseFields(m,p)}${editingPurchaseIndex!==null&&purchaseItemCount(p)>1?`<div class="muted">Saved quantity: ${purchaseItemCount(p)} (retained for cost calculations)</div>`:''}<label>Cost</label><input id="pp" type="number" step="0.01" value="${p.paid??''}" placeholder="30.00">${isManualSupplier(m.source)?`<label>Where did you buy it?</label><input id="pwhere" value="${esc(p.where||'')}" placeholder="Etsy, local store, etc.">`:''}<label>Notes (optional)</label><textarea id="pnotes" placeholder="Seller name or purchase notes">${esc(p.notes||'')}</textarea><div class="calc"><b>Automatic calculation</b><div id="purchasePreview" class="muted" style="margin-top:5px"></div></div><div class="actions" style="justify-content:flex-end"><button type="button" class="btn" onclick="openHistory('${m.id}')">Cancel</button><button type="button" class="btn primary" onclick="savePurchase()">Save</button></div></div></div>`;
+  document.querySelectorAll('#modal input,#modal select').forEach(el=>el.addEventListener('input',()=>purchasePreview(m)));
+  purchasePreview(m);
+}
+function deletePurchase(index){
+  const m=state.materials.find(x=>x.id===historyId),purchase=m?.purchases?.[index];
+  if(!m||!purchase)return;
+  const modal=document.getElementById('modal');
+  if(modal.querySelector('.delete-confirm-modal'))return;
+  modal.insertAdjacentHTML('beforeend',`<div class="modal delete-confirm-modal" onclick="if(event.target===this)this.remove()"><div class="modalbox"><h2>Delete this purchase?</h2><p>This cannot be undone.</p><div class="row end"><button type="button" class="btn" onclick="this.closest('.delete-confirm-modal').remove()">Cancel</button><button type="button" class="btn danger" onclick="confirmDeletePurchase(${index})">Delete</button></div></div></div>`);
+}
+function confirmDeletePurchase(index){
+  const m=state.materials.find(x=>x.id===historyId),purchase=m?.purchases?.[index];
+  if(!m||!purchase)return;
+  m.purchases.splice(index,1);
+  const latestPurchase=sortedPurchases(m)[0];
+  const latestUpdate=(m.supplierPriceChecks||[]).filter(check=>check.normalizedUnitCost!==undefined).slice().sort((a,b)=>String(b.priceCheckedDate||'').localeCompare(String(a.priceCheckedDate||''))||String(b.importedAt||'').localeCompare(String(a.importedAt||'')))[0];
+  if(latestUpdate&&(!latestPurchase||String(latestUpdate.priceCheckedDate||'')>=String(latestPurchase.date||''))){
+    m.currentCost=latestUpdate.normalizedUnitCost;
+    m.costRepresents=`Supplier price · ${latestUpdate.packSize} ${latestUpdate.unit}`.trim();
+    m.currentCostUpdatedAt=latestUpdate.priceCheckedDate||latestUpdate.importedAt;
+  }else if(latestPurchase){
+    m.currentCost=latestPurchase.unitCost;
+    m.costRepresents=displayBasis(m,latestPurchase);
+    m.currentCostUpdatedAt=latestPurchase.date;
+  }
+  save();editingPurchaseIndex=null;openHistory(m.id);
+}
+function purchasePreview(m){let p=readPurchaseForm(m,false),box=document.getElementById('purchasePreview');if(!box)return;let base=baseAmount(p,m),paid=Number(p.paid||0);if(!(base>0)||!(paid>=0)||!validPurchaseItemCount(p.itemCount)){box.textContent='';return}box.innerHTML=`${esc(displayBasis(m,p))} = ${base.toFixed(4)} ${esc(unitName(m.measureType,m.standardUnit))} · <b>${money(paid/base)} / ${esc(unitName(m.measureType,m.standardUnit))}</b>`}
+function readPurchaseForm(m,withPaid=true){let p={date:document.getElementById('pd').value,paid:withPaid?Number(document.getElementById('pp').value):Number(document.getElementById('pp')?.value||0),itemCount:editingPurchaseIndex!==null?purchaseItemCount(m.purchases[editingPurchaseIndex]):1,where:document.getElementById('pwhere')?.value.trim()||'',notes:document.getElementById('pnotes').value.trim(),attachments:editingPurchaseIndex!==null?(m.purchases?.[editingPurchaseIndex]?.attachments||[]):[]};if(m.measureType==='area'){p.length=Number(document.getElementById('pl').value);p.lengthUnit=document.getElementById('plu').value;p.width=Number(document.getElementById('pw').value);p.widthUnit=document.getElementById('pwu').value}else if(m.measureType==='quantity'){p.quantity=Number(document.getElementById('pq').value);p.unit=document.getElementById('pu').value}else{p.amount=Number(document.getElementById('pa').value);p.unit=document.getElementById('pu').value}return p}
+function savePurchase(){let m=state.materials.find(x=>x.id===historyId),p=readPurchaseForm(m,true),base=baseAmount(p,m);if(!validPurchaseItemCount(p.itemCount)||!(base>0)||!(p.paid>=0))return alert('Enter a whole number of units, valid purchase dimensions/quantity, and total paid.');p.unitCost=p.paid/base;m.purchases=m.purchases||[];if(editingPurchaseIndex!==null){p.recordedAt=m.purchases[editingPurchaseIndex]?.recordedAt;m.purchases[editingPurchaseIndex]=p;editingPurchaseIndex=null}else{p.recordedAt=new Date().toISOString();m.purchases.push(p)}const latest=sortedPurchases(m)[0];m.currentCost=latest.unitCost;m.costRepresents=displayBasis(m,latest);m.currentCostBasisUnit=unitName(m.measureType,m.standardUnit);m.currentCostUpdatedAt=latest.date;save();openHistory(m.id)}
 function closeModal(){document.getElementById('modal').innerHTML='';historyId=null;editingPurchaseIndex=null}
 function startSale(id){let m=state.materials.find(x=>x.id===id);let sale={id:uid(),materialId:id,amount:'',unit:m.standardUnit,markup:m.markup||0,price:null};state.sales.unshift(sale);save();openSaleModal(sale.id)}
-function sell(){let h=`<div class="row between"><div><div class="title">Sell</div><div class="muted">Your recent sales list stays here temporarily.</div></div>${state.sales.length?`<button class="btn" onclick="state.sales=[];save();render()">Clear Sales List</button>`:''}</div><br>`;if(!state.sales.length)h+=`<div class="card"><div class="muted">Choose Sell from a material to add it here.</div></div>`;state.sales.forEach(s=>{let m=state.materials.find(x=>x.id===s.materialId);if(!m)return;h+=saleCard(s,m)});document.getElementById('app').innerHTML=h}
+function sell(){let h=`<div class="row between"><div><div class="title">Sell</div></div>${state.sales.length?`<button class="btn" onclick="state.sales=[];save();render()">Clear Sales List</button>`:''}</div><br>`;if(!state.sales.length)h+=`<div class="card"><div class="muted">No recent sales.</div></div>`;state.sales.forEach(s=>{let m=state.materials.find(x=>x.id===s.materialId);if(!m)return;h+=saleCard(s,m)});document.getElementById('app').innerHTML=h}
 function openSaleModal(id){let s=state.sales.find(x=>x.id===id),m=state.materials.find(x=>x.id===s.materialId);let t=m.measureType;let inputs='';if(t==='area'){inputs=`<div class="grid area-sale-grid"><div><label>Length</label><input id="ml_${s.id}" type="number" step="0.0001" value="${s.length??''}"></div><div><label>Length unit</label><select id="mlu_${s.id}">${['in','ft','mm','cm'].map(u=>`<option value="${u}" ${s.lengthUnit===u?'selected':''}>${unitName('length',u)}</option>`).join('')}</select></div><div><label>Width</label><input id="mw_${s.id}" type="number" step="0.0001" value="${s.width??''}"></div><div><label>Width unit</label><select id="mwu_${s.id}">${['in','ft','mm','cm'].map(u=>`<option value="${u}" ${s.widthUnit===u?'selected':''}>${unitName('length',u)}</option>`).join('')}</select></div></div>` }else{let type=t==='weight'?'weight':t==='quantity'?'quantity':'length';let us=Object.keys(unitDefs[type]);inputs=`<div class="grid"><div><label>${type==='quantity'?'Quantity':'Amount'} being sold</label><input id="ma_${s.id}" type="number" step="0.0001" value="${s.amount??''}"></div><div><label>Unit</label><select id="mu_${s.id}" style="width:100%">${us.map(u=>`<option value="${u}" ${s.unit===u?'selected':''}>${unitName(type,u)}</option>`).join('')}</select></div></div>`}document.getElementById('modal').innerHTML=`<div class="modal"><div class="modalbox sale-modal"><div class="row between"><div><div class="title">Sell ${esc(m.name)}</div><div style="margin-top:5px;display:flex;gap:6px;flex-wrap:wrap">${m.size?`<span class="tag">${esc(m.size)}</span>`:''}${m.material?`<span class="tag">${esc(m.material)}</span>`:''}${m.category?`<span class="tag">${esc(m.category)}</span>`:''}</div><div class="muted">Current cost: ${money(m.currentCost)} / ${esc(m.currentCostBasisUnit||unitName(m.measureType,m.standardUnit))}</div></div><button type="button" class="btn" onclick="closeModal()">Close</button></div>${inputs}<label>Markup for this sale (%)</label><input id="mm_${s.id}" type="number" step="1" value="${s.markup}"><div class="actions"><button class="btn primary" onclick="calculateSaleModal('${s.id}')">Calculate</button></div><div id="saleModalResult">${s.price!==null?`<div class="calc"><div class="muted">Material cost</div><b>${money(s.rawCost)}</b><div class="muted" style="margin-top:6px">Customer price after ${s.markup}% markup</div><div class="price">${money(s.price)}</div></div>`:''}</div></div></div>`}
 function calculateSaleModal(id){let s=state.sales.find(x=>x.id===id),m=state.materials.find(x=>x.id===s.materialId),t=m.measureType,base=0;if(t==='area'){s.length=Number(document.getElementById('ml_'+id).value);s.lengthUnit=document.getElementById('mlu_'+id).value;s.width=Number(document.getElementById('mw_'+id).value);s.widthUnit=document.getElementById('mwu_'+id).value;base=s.length*factor('length',s.lengthUnit)*s.width*factor('length',s.widthUnit)}else{let type=t==='weight'?'weight':t==='quantity'?'quantity':'length';s.amount=Number(document.getElementById('ma_'+id).value);s.unit=document.getElementById('mu_'+id).value;base=s.amount*factor(type,s.unit)}s.markup=Number(document.getElementById('mm_'+id).value||0);if(!(base>0))return alert('Enter the amount/dimensions being sold.');s.rawCost=base*(m.currentCost||0)/factor(m.measureType,m.standardUnit);s.price=round50(s.rawCost*(1+s.markup/100));save();document.getElementById('saleModalResult').innerHTML=`<div class="calc"><div class="muted">Material cost</div><b>${money(s.rawCost)}</b><div class="muted" style="margin-top:6px">Customer price after ${s.markup}% markup</div><div class="price">${money(s.price)}</div></div>`}
 function saleCard(s,m){let t=m.measureType;let inputs='';if(t==='area'){inputs=`<div class="grid"><div><label>Length</label><input id="sl_${s.id}" type="number" step="0.0001" value="${s.length??''}"></div><div><label>Length unit</label><select id="slu_${s.id}">${['in','ft','mm','cm'].map(u=>`<option value="${u}" ${s.lengthUnit===u?'selected':''}>${unitName('length',u)}</option>`).join('')}</select></div><div><label>Width</label><input id="sw_${s.id}" type="number" step="0.0001" value="${s.width??''}"></div><div><label>Width unit</label><select id="swu_${s.id}">${['in','ft','mm','cm'].map(u=>`<option value="${u}" ${s.widthUnit===u?'selected':''}>${unitName('length',u)}</option>`).join('')}</select></div></div>`}else{let type=t==='weight'?'weight':t==='quantity'?'quantity':'length';let us=Object.keys(unitDefs[type]);inputs=`<div class="grid"><div><label>${type==='quantity'?'Quantity':'Amount'} being sold</label><input id="sa_${s.id}" type="number" step="0.0001" value="${s.amount??''}"></div><div><label>Unit</label><select id="su_${s.id}">${us.map(u=>`<option value="${u}" ${s.unit===u?'selected':''}>${unitName(type,u)}</option>`).join('')}</select></div></div>`}return `<div class="card"><div class="row between"><div><div class="title">${esc(m.name)}</div><div class="muted">Current cost: ${money(m.currentCost)} / ${esc(m.currentCostBasisUnit||unitName(m.measureType,m.standardUnit))}</div></div><button class="btn danger" onclick="dismissSale('${s.id}')">Dismiss</button></div>${inputs}<label>Markup for this sale</label><input id="sm_${s.id}" type="number" step="1" value="${s.markup}"><div class="actions"><button class="btn primary" onclick="calculateSale('${s.id}')">Calculate</button></div>${s.price!==null?`<div class="calc"><div class="muted">Material cost</div><b>${money(s.rawCost)}</b><div class="muted" style="margin-top:6px">Customer price after ${s.markup}% markup</div><div class="price">${money(s.price)}</div></div>`:''}</div>`}
@@ -562,16 +1256,23 @@ function components(){
     const hay=[c.name,m.name,m.itemNo,m.material,m.category,m.size].filter(Boolean).join(' ').toLowerCase();
     return terms.every(t=>hay.includes(t));
   });
-  let h=`<div class="row between"><div><div class="title">Components</div><div class="muted">Save a frequently used, pre-sized material as a reusable template. Its cost follows the source material.</div></div><button class="btn primary component-header-btn" onclick="newComponent()" aria-label="Add component" title="Add component">+</button></div>`;
-  h+=`<div class="card find-card" style="margin-top:12px"><label>Find a component</label><input id="componentTabSearch" type="search" value="${esc(window.componentSearch||'')}" placeholder="Search component, material, category, size, or item number…" oninput="window.componentSearch=this.value;components()"></div>`;
-  if(!state.components.length){h+=`<div class="card"><div class="notice">No saved components yet. Create one for a repeatable use such as “Earring Wires — 3 in of 20g Silver Wire.”</div></div>`;}
+  let h=`<div class="row between tab-page-header"><div><div class="title">Components</div></div><div class="tab-header-actions"><button type="button" class="btn tab-search-toggle" onclick="toggleTabSearch('components')" aria-label="Search components" title="Search components">Search</button><div class="tab-header-search ${window.tabSearchOpen.components?'open':''}"><input id="componentTabSearch" type="search" aria-label="Search components" value="${esc(window.componentSearch||'')}" placeholder="Search components..." oninput="window.componentSearch=this.value;components()"></div><button class="btn primary component-header-btn" onclick="newComponent()" aria-label="Add component" title="Add component">+</button></div></div>`;
+  if(!state.components.length){h+=`<div class="card"><div class="notice">No components yet.</div></div>`;}
   else if(!list.length){h+=`<div class="card"><div class="notice">No components match that search.</div></div>`;}
   else list.forEach(c=>{
     const m=state.materials.find(x=>x.id===c.materialId); if(!m)return;
-    const cost=componentCost(c,m);
-    h+=`<div class="card component-card" style="padding-bottom:12px"><div class="row between" style="align-items:flex-start"><div><div class="title">${esc(c.name)}</div><div class="muted">${esc(m.name)} · ${esc(componentDisplayAmount(c,m))}</div><div class="small muted" style="margin-top:3px">${money(m.currentCost)} / ${esc(m.standardUnit||baseLabel(m))}</div></div><div class="right"><div class="row" style="justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:0">${m.size?`<span class="tag">${esc(m.size)}</span>`:''}${m.material?`<span class="tag">${esc(m.material)}</span>`:''}${m.category?`<span class="tag">${esc(m.category)}</span>`:''}</div><div class="price">${money(cost)}</div>${c.refreshedAt?`<div class="small muted" style="margin-top:3px">${esc(formatDateMDY(c.refreshedAt.slice(0,10)))}</div>`:''}</div></div><div class="component-actions"><button class="btn primary" onclick="sellComponent('${esc(c.id)}')">Sell</button><button class="btn" onclick="editComponent('${esc(c.id)}')">Edit</button><button class="btn" onclick="qrComponent('${esc(c.id)}')">QR</button><button class="btn danger" type="button" data-delete-component-id="${esc(c.id)}">Delete</button><span class="spacer"></span><button class="btn refresh-btn" onclick="refreshComponent('${esc(c.id)}')">Refresh</button></div></div>`;
+    const cost=componentCost(c,m),updatedDate=formatDateMDY(m.currentCostUpdatedAt||sortedPurchases(m)[0]?.date||'');
+    h+=`<article class="card component-card" role="group" tabindex="0" aria-label="Component: ${esc(c.name)}. Press Enter to edit." onclick="if(!event.target.closest('button,a,input,select,textarea,[role=button]'))editComponent('${esc(c.id)}')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();editComponent('${esc(c.id)}')}" style="padding-bottom:8px"><div class="row between" style="align-items:flex-start"><div><div class="title">${esc(c.name)}</div><div class="muted">${esc(m.name)} · ${esc(componentDisplayAmount(c,m))}</div></div><div class="right"><div class="row" style="justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:0">${m.size?`<span class="tag">${esc(m.size)}</span>`:''}${m.material?`<span class="tag">${esc(m.material)}</span>`:''}${m.category?`<span class="tag">${esc(m.category)}</span>`:''}</div></div></div><div class="component-summary-row"><div class="component-actions"><button class="btn primary" onclick="sellComponent('${esc(c.id)}')">Sell</button><button class="btn" onclick="qrComponent('${esc(c.id)}')">QR</button></div><div class="component-price-info"><div class="component-price-row"><span class="small muted">${money(m.currentCost)} / ${esc(m.standardUnit||baseLabel(m))}</span><div class="price">${money(cost)}</div></div><div class="small muted component-price-date">${esc(updatedDate||'—')}</div></div></div></article>`;
   });
   document.getElementById('app').innerHTML=h;
+  const attributeRank={material:0,size:1,category:2};
+  document.querySelectorAll('.component-card').forEach(card=>{
+    const id=card.getAttribute('onclick')?.match(/editComponent\('([^']+)'/)?.[1],component=state.components.find(item=>String(item.id)===id),material=component&&state.materials.find(item=>item.id===component.materialId),row=card.querySelector('.right>.row');
+    if(!material||!row)return;
+    const types=['size','material','category'].filter(type=>material[type]);
+    [...row.children].map((tag,index)=>({tag,type:types[index]})).sort((a,b)=>(attributeRank[a.type]??99)-(attributeRank[b.type]??99)).forEach(({tag})=>row.appendChild(tag));
+  });
+  document.querySelectorAll('.component-card .refresh-btn').forEach(button=>button.remove());
   if(keepFocus){const el=document.getElementById('componentTabSearch');if(el){el.focus();el.setSelectionRange(caret,caret);}}
 }
 function newComponent(){editingComponentId=null;renderComponentEditor()}
@@ -627,7 +1328,7 @@ function qrComponent(id){
   const qrUrl=qrImageUrl(qrData);
   document.getElementById('modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox">
     <div class="row between"><div><h2 style="margin:0">QR Code</h2><div class="muted">${esc(c.name||m.name)}</div></div><button class="btn" onclick="closeModal()">Close</button></div>
-    <div style="text-align:center;padding:24px 0 10px"><img src="${qrUrl}" onerror="qrImageFallback(this,${JSON.stringify(qrData)})" alt="QR code for ${esc(c.name||m.name)}" width="320" height="320" style="max-width:100%;height:auto"></div>
+    <div style="text-align:center;padding:24px 0 10px"><img src="${qrUrl}" alt="QR code for ${esc(c.name||m.name)}" width="320" height="320" style="max-width:100%;height:auto"></div>
     <div class="notice"><b>Saved QR code</b><br>This QR code is permanently tied to this component. The same code will be shown every time you press QR.</div>
     <div class="row center" style="gap:8px"><button class="btn primary" type="button" onclick="openQrPrintComponent('${esc(c.id)}')">Print</button></div>
   </div></div>`;
@@ -675,9 +1376,7 @@ function refreshComponent(id){
   if(!c)return;
   const m=state.materials.find(x=>x.id===c.materialId);
   if(!m)return alert('Source material not found.');
-  c.refreshedAt=new Date().toISOString();
-  save();
-  components();
+  refreshRio(m.id);
 }
 function updateComponentPricePreview(){
   const c=window.componentDraft,m=c&&state.materials.find(x=>x.id===c.materialId);if(!m)return;
@@ -693,8 +1392,9 @@ function refreshComponentDraft(){
 }
 function renderComponentEditor(){
   const c=editingComponentId?state.components.find(x=>x.id===editingComponentId):null;
-  let h=`<div class="row between"><div><div class="title">${c?'Edit Component':'New Component'}</div><div class="muted">Create a reusable preset from one material.</div></div><button class="btn" onclick="editingComponentId=null;components()">Cancel</button></div>`;
-  h+=`<div class="card" style="margin-top:12px"><label>Component name</label><input id="componentName" value="${esc(c?.name||'')}" placeholder="e.g. Earring Wires"><label>Search source material</label><input id="componentMaterialSearch" type="search" value="${esc(c?state.materials.find(m=>m.id===c.materialId)?.name||'':'')}" placeholder="Search name, category, material, size, or item number…" oninput="filterComponentMaterialChoices()" autocomplete="off"><div id="componentMaterialChoices" style="margin-top:8px"></div><div id="componentEditorFields"></div></div>`;
+  let h=`<div class="row between"><div><div class="title">${c?'Edit Component':'New Component'}</div></div>${c?`<button type="button" class="btn danger" onclick="deleteComponent('${esc(c.id)}')">Delete</button>`:''}</div>`;
+  window.componentMaterialSearchOpen=!c?.materialId||!state.materials.some(m=>String(m.id)===String(c.materialId));
+  h+=`<div class="card" style="margin-top:12px"><label>Component name</label><input id="componentName" value="${esc(c?.name||'')}" placeholder="e.g. Earring Wires"><div id="componentSourceSearchRow" class="component-source-search-row" style="${window.componentMaterialSearchOpen?'':'display:none'}"><input id="componentMaterialSearch" type="search" aria-label="Add a source material" placeholder="Add..." oninput="filterComponentMaterialChoices()" autocomplete="off"></div><div id="componentMaterialChoices" style="margin-top:8px"></div><div id="componentEditorFields"></div></div>`;
   document.getElementById('app').innerHTML=h;
   window.componentDraft=c?{...c}:null;
   filterComponentMaterialChoices();
@@ -703,8 +1403,7 @@ function filterComponentMaterialChoices(){
   const box=document.getElementById('componentMaterialChoices');if(!box)return;
   const q=(document.getElementById('componentMaterialSearch')?.value||'').trim().toLowerCase();
   const terms=q.split(/\s+/).filter(Boolean);
-  const currentId=window.componentDraft?.materialId;
-  const list=state.materials.filter(m=>{if(!q)return currentId===m.id;const hay=[m.name,m.category,m.material,m.size,m.itemNo].filter(Boolean).join(' ').toLowerCase();return terms.every(t=>hay.includes(t));}).slice(0,12);
+  const list=q?state.materials.filter(m=>{const hay=[m.name,m.category,m.material,m.size,m.itemNo].filter(Boolean).join(' ').toLowerCase();return terms.every(t=>hay.includes(t));}).slice(0,12):[];
   box.innerHTML=list.map(m=>`<div class="card" style="margin:0 0 7px;padding:10px;box-shadow:none"><div class="row between" style="gap:10px"><div style="min-width:0"><b>${esc(m.name)}</b><div class="muted">${[m.size,m.material,m.category].filter(Boolean).map(esc).join(' · ')}</div><div class="muted">Current ${money(m.currentCost)} / ${esc(m.currentCostBasisUnit||unitName(m.measureType,m.standardUnit))}</div></div><button type="button" class="btn" onclick="selectComponentMaterial('${esc(m.id)}')">Add</button></div></div>`).join('') || (q?'<div class="notice">No matching materials.</div>':'');
   renderComponentEditorFields();
 }
@@ -712,14 +1411,24 @@ function selectComponentMaterial(id){
   const m=state.materials.find(x=>x.id===id);if(!m)return;
   const old=window.componentDraft||{};
   window.componentDraft={...componentDefaultFromMaterial(m),id:old.id,name:old.name||'',materialId:id};
-  document.getElementById('componentMaterialSearch').value=m.name;
+  window.componentMaterialSearchOpen=false;
+  document.getElementById('componentMaterialSearch').value='';
+  document.getElementById('componentSourceSearchRow').style.display='none';
   filterComponentMaterialChoices();
+}
+function openComponentMaterialSearch(){
+  const row=document.getElementById('componentSourceSearchRow'),search=document.getElementById('componentMaterialSearch');
+  if(!row||!search)return;
+  window.componentMaterialSearchOpen=true;
+  row.style.display='block';
+  search.focus();
 }
 function renderComponentEditorFields(){
   const box=document.getElementById('componentEditorFields');if(!box)return;
-  const c=window.componentDraft,m=c&&state.materials.find(x=>x.id===c.materialId);if(!m){box.innerHTML='<div class="notice" style="margin-top:10px">Search and select a source material to set the reusable amount.</div>';return;}
+  const c=window.componentDraft,m=c&&state.materials.find(x=>x.id===c.materialId);if(!m){box.innerHTML='<div class="actions" style="justify-content:flex-end;margin-top:18px"><button type="button" class="btn" onclick="editingComponentId=null;components()">Cancel</button></div>';positionEditorActions(document.getElementById('app'));return;}
   const name=document.getElementById('componentName'); if(name && !name.value && c.name)name.value=c.name;
-  box.innerHTML=`<hr class="hr"><div class="muted">Source material: <b>${esc(m.name)}</b>. The total component cost is calculated from the saved amount/dimensions and the source material’s current cost.</div><div style="margin-top:8px">${groupComponentEditor(c,m,0)}</div><div class="actions" style="justify-content:flex-end;margin-top:18px"><button type="button" class="btn primary" onclick="saveComponent()">Save</button></div>`;
+  box.innerHTML=`<hr class="hr"><div class="card" style="margin:12px 0 0;padding:12px;box-shadow:none"><div class="row between"><div class="title">${esc(m.name)}</div><button type="button" class="btn small" onclick="openComponentMaterialSearch()">Change</button></div>${[m.size,m.material,m.category].filter(Boolean).length?`<div class="muted" style="margin-top:4px">${[m.size,m.material,m.category].filter(Boolean).map(esc).join(' · ')}</div>`:''}<div style="margin-top:8px">${groupComponentEditor(c,m,0)}</div></div><div class="actions" style="justify-content:flex-end;margin-top:18px"><button type="button" class="btn" onclick="editingComponentId=null;components()">Cancel</button><button type="button" class="btn primary" onclick="saveComponent()">Save</button></div>`;
+  positionEditorActions(document.getElementById('app'));
 }
 function saveComponent(){
   const name=(document.getElementById('componentName')?.value||'').trim();
@@ -730,7 +1439,6 @@ function saveComponent(){
   c.markup=Number(document.getElementById('componentMarkup')?.value??c.markup??50);
   if(!(componentCost(c,m)>0))return alert('Enter a valid amount or dimensions and make sure the material has a current cost.');
   c.name=name;
-  c.refreshedAt=new Date().toISOString();
   if(editingComponentId){const idx=state.components.findIndex(x=>x.id===editingComponentId);if(idx>=0)state.components[idx]={...c,id:editingComponentId,updatedAt:new Date().toISOString()};}
   else state.components.unshift({...c,id:uid(),createdAt:new Date().toISOString()});
   save();editingComponentId=null;window.componentDraft=null;components();
@@ -743,7 +1451,7 @@ function confirmDeleteComponent(id){
   const key=String(id);
   state.components=(state.components||[]).filter(x=>String(x.id)!==key);
   (state.kits||[]).forEach(g=>{g.components=(g.components||[]).filter(c=>String(c.componentId||'')!==key);});
-  save();closeModal();currentTab='components';render();
+  save();closeModal();editingComponentId=null;window.componentDraft=null;currentTab='components';render();
 }
 function deleteMaterial(id){const m=state.materials.find(x=>String(x.id)===String(id));if(!m)return;const usedInGroups=(state.kits||[]).some(g=>(g.components||[]).some(c=>String(c.materialId)===String(id)));const usedByComponents=(state.components||[]).some(c=>String(c.materialId)===String(id));const warning=usedInGroups||usedByComponents?`<div class="notice">This material is used by ${[usedInGroups?'one or more Groups':'',usedByComponents?'one or more Components':''].filter(Boolean).join(' and ')}. Deleting it may leave those saved items without their source material.</div>`:'';document.getElementById('modal').innerHTML=`<div class="modal"><div class="modalbox"><h2>Delete ${esc(m.name)}?</h2>${warning}<p>This action cannot be undone.</p><div class="row end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="confirmDeleteMaterial('${String(id).replace(/'/g,"\\'")}')">Delete material</button></div></div></div>`}
 function confirmDeleteMaterial(id){
@@ -752,7 +1460,7 @@ function confirmDeleteMaterial(id){
   state.sales=(state.sales||[]).filter(x=>String(x.materialId)!==key);
   state.components=(state.components||[]).filter(c=>String(c.materialId)!==key);
   (state.kits||[]).forEach(g=>{g.components=(g.components||[]).filter(c=>String(c.materialId)!==key);});
-  save();closeModal();currentTab='materials';render();
+  save();closeModal();editingId=null;currentTab='materials';render();
 }
 
 function groupComponentEditor(c,m,index){
@@ -789,10 +1497,9 @@ function renderGroupBuilder(){
   const g=editingGroupId?state.kits.find(x=>x.id===editingGroupId):null;
   groupDraftComponents=(g?.components||[]).map(c=>({...c,instanceId:c.instanceId||groupComponentInstanceId()}));
   const mats=state.materials.slice();
-  let h=`<div class="row between"><div><div class="title">${g?'Edit Group':'New Group'}</div><div class="muted">Combine sheet metal, wire, bezels, and other materials into one project.</div></div><button class="btn" onclick="editingGroupId=null;kits()">Cancel</button></div>`;
-  h+=`<div class="card" style="margin-top:12px"><label>Group name</label><input id="groupName" value="${esc(g?.name||'')}" placeholder="e.g. Pendant Kit"><label>Choose materials</label><div class="muted" style="margin-bottom:8px">Search for a material, component, or saved group to add it here. Set the quantity used for each entry.</div>`;
+  let h=`<div class="row between"><div><div class="title">${g?'Edit Group':'New Group'}</div></div>${g?`<button type="button" class="btn danger" onclick="deleteGroup('${esc(g.id)}')">Delete</button>`:''}</div>`;
+  h+=`<div class="card" style="margin-top:12px"><label>Group name</label><input id="groupName" value="${esc(g?.name||'')}" placeholder="e.g. Pendant Kit"><div class="group-search-row"><input id="groupSearch" type="search" aria-label="Add materials, components, or groups" placeholder="Add..." oninput="filterGroupMaterials()" autocomplete="off"></div><div id="groupPickerPanel" style="display:none">`;
   if(mats.length || state.components.length || (state.kits||[]).some(x=>String(x.id)!==String(editingGroupId))){
-    h+=`<div style="margin-bottom:8px"><label>Search materials, components, or groups</label><input id="groupSearch" type="search" placeholder="Type a name, component, category, material, size, or item number…" oninput="filterGroupMaterials()" autocomplete="off"></div>`;
     h+=`<div id="groupMaterialList" style="border:1px solid #ddd;border-radius:10px;overflow:hidden">`;
     h+=mats.map(m=>{
       const hayName=String(m.name||'').toLowerCase();
@@ -816,9 +1523,9 @@ function renderGroupBuilder(){
     h+=(state.kits||[]).filter(other=>String(other.id)!==String(editingGroupId)&&!groupContainsGroup(other.id,editingGroupId)).map(other=>`<div data-group-material-row data-kind="group" data-id="${esc(other.id)}" data-name="${esc(String(other.name||'').toLowerCase())}" data-category="" data-material="" data-size="" data-itemno="" style="display:none;padding:10px 12px;border-bottom:1px solid #eee"><div class="row between" style="gap:10px;align-items:center"><div style="min-width:0;line-height:1.35"><span class="tag">Group</span> <b>${esc(other.name)}</b><br><span class="muted">${(other.components||[]).length} items · ${money(groupDisplayCost(other))}</span></div><button type="button" class="btn" onclick="addGroupTemplate('${esc(other.id)}')">Add</button></div></div>`).join('');
     h+=`</div><div id="groupFilterEmpty" class="notice" style="display:none;margin-top:8px">No materials, components, or groups match that search.</div>`;
   } else {
-    h+=`<div class="notice">Add some materials first, then come back to Groups.</div>`;
+    h+=`<div class="muted">No items to add.</div>`;
   }
-  h+=`</div><div class="card" id="groupComponents" style="margin-top:12px"></div>`;
+  h+=`</div><div id="groupComponents" style="margin-top:12px"></div></div>`;
   document.getElementById('app').innerHTML=h;
   renderGroupComponents();
   filterGroupMaterials();
@@ -849,6 +1556,8 @@ function removeGroupComponent(instanceId){
 function filterGroupMaterials(){
   const q=(document.getElementById('groupSearch')?.value||'').trim().toLowerCase();
   const terms=q.split(/\s+/).filter(Boolean);
+  const panel=document.getElementById('groupPickerPanel');
+  if(panel)panel.style.display=q?'block':'none';
   let shown=0;
   document.querySelectorAll('[data-group-material-row]').forEach(row=>{
     const hay=[row.dataset.name,row.dataset.category,row.dataset.material,row.dataset.size,row.dataset.itemno,row.dataset.source].join(' ').toLowerCase();
@@ -868,8 +1577,8 @@ function openGroupComponentEditor(index,event){
 function renderGroupComponents(){
   const box=document.getElementById('groupComponents');if(!box)return;
   const comps=groupDraftComponents||[];
-  if(!comps.length){box.innerHTML='<div class="muted">Search for a material above and click Add. You can add the same material more than once.</div>';return;}
-  let h='<div class="title">Selected Materials</div><div class="muted" style="margin-top:3px">Each use of a material is separate. Give each one a name if it helps you remember what it is for.</div>';
+  if(!comps.length){box.innerHTML='<div class="actions" style="justify-content:flex-end;margin-top:18px"><button type="button" class="btn" onclick="editingGroupId=null;kits()">Cancel</button></div>';return;}
+  let h='<div class="title">Selected Materials</div>';
   comps.forEach((c,i)=>{
     if(c.groupId){const nested=(state.kits||[]).find(x=>String(x.id)===String(c.groupId));if(!nested)return;const cost=groupComponentCost(c,null);h+=`<details class="card group-component-collapse" style="margin:12px 0 0;border-radius:10px;box-shadow:none"><summary onclick="event.preventDefault()" style="cursor:pointer;list-style:none"><div class="row between"><div><b>${esc(c.name||nested.name)}</b><div class="muted">Saved group · ${esc(nested.name)}</div><div class="muted group-component-selected" id="gc_preview_${i}">${Number(c.quantity??1)} group(s) · ${money(cost)}</div></div><div style="display:flex;gap:6px"><button type="button" class="btn danger" onclick="event.preventDefault();event.stopPropagation();removeGroupComponent('${esc(c.instanceId)}')">Remove</button><button type="button" class="btn" onclick="openGroupComponentEditor(${i},event)">Edit</button></div></div></summary><div style="padding-top:10px"><div class="group-item-save-row"><label for="gc_q_${i}">Number of these groups</label><input id="gc_q_${i}" type="number" min="0" step="1" value="${Number(c.quantity??1)}" oninput="updateGroupSummary()"><button type="button" class="btn primary" onclick="saveGroupComponentEdits(${i},event)">Save</button></div></div></details>`;return;}
     const m=state.materials.find(x=>x.id===c.materialId);if(!m)return;
@@ -882,7 +1591,7 @@ function renderGroupComponents(){
       <div style="padding-top:10px"><label>Name in this group <span class="muted">(optional)</span></label><input id="gc_name_${i}" value="${esc(c.name||'')}" placeholder="Use a name different from the material name" oninput="updateGroupSummary()">${groupComponentEditor(c,m,i)}<div class="right" style="margin-top:8px"><b>Component cost: ${money(cost)}</b></div><div class="group-item-save-row"><label for="gc_count_${i}">Number of these items</label><input id="gc_count_${i}" type="number" min="0" step="1" value="${c.itemCount??1}" oninput="updateGroupSummary()"><button type="button" class="btn primary" onclick="saveGroupComponentEdits(${i},event)">Save</button></div></div>
     </details>`;
   });
-  h+=`<div class="actions" style="justify-content:flex-end;margin-top:18px"><button type="button" class="btn primary" onclick="saveGroup()">Save</button></div>`;
+  h+=`<div class="actions" style="justify-content:flex-end;margin-top:18px"><button type="button" class="btn" onclick="editingGroupId=null;kits()">Cancel</button><button type="button" class="btn primary" onclick="saveGroup()">Save</button></div>`;
   box.innerHTML=h;updateGroupSummary();
 }
 function refreshGroupDraft(){syncGroupDraftFromDom();updateGroupSummary();const el=document.getElementById('groupTotalPreview');if(el){let note=el.querySelector('[data-refresh-note]');if(!note){note=document.createElement('div');note.dataset.refreshNote='1';note.className='muted small';el.appendChild(note);}note.textContent='Refreshed just now';}}
@@ -915,29 +1624,26 @@ function saveGroup(){
   if(!obj)obj={id:uid(),createdAt:new Date().toISOString()};
   obj.name=data.name;obj.markup=data.markup;obj.components=data.components.map(c=>({...c}));obj.rawCost=raw;obj.price=round50(raw*(1+data.markup/100));obj.updatedAt=new Date().toISOString();
   if(isNew)state.kits.unshift(obj);
-  save();editingGroupId=null;window.groupSearch='';currentTab='kits';render();
+  save();editingGroupId=null;window.groupSearch='';window.tabSearchOpen.kits=false;currentTab='kits';render();
 }
 function editGroup(id){editingGroupId=id;renderGroupBuilder()}
 function deleteGroup(id){const g=(state.kits||[]).find(x=>String(x.id)===String(id));if(!g)return;document.getElementById('modal').innerHTML=`<div class="modal"><div class="modalbox"><h2>Delete ${esc(g.name||'this group')}?</h2><p>This action cannot be undone.</p><div class="row end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="confirmDeleteGroup('${String(id).replace(/'/g,"\\'")}')">Delete group</button></div></div></div>`}
-function confirmDeleteGroup(id){state.kits=(state.kits||[]).filter(g=>String(g.id)!==String(id));save();closeModal();kits()}
+function confirmDeleteGroup(id){state.kits=(state.kits||[]).filter(g=>String(g.id)!==String(id));save();closeModal();editingGroupId=null;groupDraftComponents=[];currentTab='kits';kits()}
+function groupMaterials(g,seen=new Set()){
+  if(!g||seen.has(String(g.id)))return [];
+  const next=new Set(seen);next.add(String(g.id));
+  return (g.components||[]).flatMap(c=>{
+    if(c.groupId)return groupMaterials(state.kits.find(group=>String(group.id)===String(c.groupId)),next);
+    const material=state.materials.find(m=>String(m.id)===String(c.materialId));
+    return material?[material]:[];
+  });
+}
 function refreshGroup(id){
   const g=state.kits.find(x=>x.id===id);
   if(!g)return;
-  const ids=(g.components||[]).map(c=>c.materialId).filter(Boolean);
-  let refreshed=0;
-  ids.forEach(mid=>{
-    if(refreshRio(mid,false))refreshed++;
-  });
-  const raw=groupDisplayCost(g);
-  g.rawCost=raw;
-  g.price=round50(raw*(1+Number(g.markup||0)/100));
-  g.updatedAt=new Date().toISOString();
-  g.lastRefreshedAt=new Date().toISOString();
-  save();
-  kits();
-  alert(refreshed
-    ? `Refreshed ${refreshed} material${refreshed===1?'':'s'} in ${g.name}.`
-    : `Group ${g.name} refreshed. No Rio Grande component needed a live price update.`);
+  const materials=groupMaterials(g).filter((material,index,all)=>all.findIndex(item=>String(item.id)===String(material.id))===index);
+  const rows=materials.length?materials.map(m=>`<div class="row between" style="padding:8px 0;border-bottom:1px solid #eee"><span>${esc(m.name)}</span><button type="button" class="btn" onclick="updateRioProduct('${esc(m.id)}')">Update</button></div>`).join(''):'<div class="muted">No materials are linked to this group.</div>';
+  document.getElementById('modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="row between"><div><div class="title">Update ${esc(g.name)}</div></div><button type="button" class="btn" onclick="closeModal()">Close</button></div><div style="margin-top:12px">${rows}</div></div></div>`;
 }
 function sellGroup(id){
   const g=state.kits.find(x=>x.id===id);
@@ -956,6 +1662,20 @@ function calculateGroupSale(id){
   document.getElementById('groupSaleResult').innerHTML=`<div class="calc"><div class="muted">Material cost</div><b>${money(cost)}</b><div class="muted" style="margin-top:6px">Customer price after ${markup}% markup</div><div class="price">${money(price)}</div></div>`;
 }
 function groupDisplayCost(g,seen=[]){if(!g||seen.includes(String(g.id)))return 0;const next=seen.concat(String(g.id));return (g.components||[]).reduce((sum,c)=>{if(c.groupId){const child=(state.kits||[]).find(x=>String(x.id)===String(c.groupId));return sum+(child?groupDisplayCost(child,next)*Math.max(0,Number(c.quantity??1)):0)}const m=state.materials.find(x=>String(x.id)===String(c.materialId));return sum+groupComponentCost(c,m)},0)}
+function groupUpdatedDate(g,seen=new Set()){
+  if(!g||seen.has(String(g.id)))return '';
+  const next=new Set(seen);next.add(String(g.id));
+  const dates=[String(g.updatedAt||'').slice(0,10)];
+  (g.components||[]).forEach(c=>{
+    if(c.groupId){
+      dates.push(groupUpdatedDate((state.kits||[]).find(child=>String(child.id)===String(c.groupId)),next));
+    }else{
+      const m=state.materials.find(material=>String(material.id)===String(c.materialId));
+      if(m)dates.push(String(m.currentCostUpdatedAt||sortedPurchases(m)[0]?.date||'').slice(0,10));
+    }
+  });
+  return dates.filter(date=>date&&checkedCsvDate(date)).sort().pop()||'';
+}
 function kits(){
   const active=document.activeElement,keepFocus=active?.id==='groupTabSearch',caret=keepFocus?active.selectionStart:null;
   if(!state.kits)state.kits=[];
@@ -967,12 +1687,12 @@ function kits(){
     return q.split(/\s+/).every(term=>hay.includes(term));
   };
   const visible=state.kits.filter(matches);
-  let h=`<div class="row between"><div><div class="title">Groups</div><div class="muted">Combine multiple materials into a project, see your total material cost, and apply one markup.</div></div><button class="btn primary group-header-btn" onclick="editingGroupId=null;renderGroupBuilder()" aria-label="Add group" title="Add group">+</button></div>`;
-  h+=`<div class="card find-card" style="margin-top:12px"><label>Find a group</label><input id="groupTabSearch" type="search" value="${esc(window.groupSearch||'')}" placeholder="Search group, material, category, size, or item number…" oninput="window.groupSearch=this.value;kits()"></div>`;
-  if(!state.kits.length){h+=`<div class="card"><div class="notice">No groups yet. Create one to combine materials such as sheet metal, wire, and a bezel cup.</div></div>`;document.getElementById('app').innerHTML=h;if(keepFocus){const el=document.getElementById('groupTabSearch');if(el){el.focus();el.setSelectionRange(caret,caret);}}return;}
+  let h=`<div class="row between tab-page-header"><div><div class="title">Groups</div></div><div class="tab-header-actions"><button type="button" class="btn tab-search-toggle" onclick="toggleTabSearch('kits')" aria-label="Search groups" title="Search groups">Search</button><div class="tab-header-search ${window.tabSearchOpen.kits?'open':''}"><input id="groupTabSearch" type="search" aria-label="Search groups" value="${esc(window.groupSearch||'')}" placeholder="Search groups..." oninput="window.groupSearch=this.value;kits()"></div><button class="btn primary group-header-btn" onclick="editingGroupId=null;renderGroupBuilder()" aria-label="Add group" title="Add group">+</button></div></div>`;
+  if(!state.kits.length){h+=`<div class="card"><div class="notice">No groups yet.</div></div>`;document.getElementById('app').innerHTML=h;if(keepFocus){const el=document.getElementById('groupTabSearch');if(el){el.focus();el.setSelectionRange(caret,caret);}}return;}
   if(!visible.length){h+=`<div class="card"><div class="notice">No groups match your search.</div></div>`;document.getElementById('app').innerHTML=h;if(keepFocus){const el=document.getElementById('groupTabSearch');if(el){el.focus();el.setSelectionRange(caret,caret);}}return;}
-  visible.forEach(g=>{const raw=groupDisplayCost(g);const comps=(g.components||[]).map(c=>state.materials.find(m=>m.id===c.materialId)).filter(Boolean);const names=(g.components||[]).map(c=>{const m=state.materials.find(x=>String(x.id)===String(c.materialId));return m?(c.name||m.name):''}).filter(Boolean);h+=`<div class="card group-card"><div class="row between group-card-top"><div><div class="title">${esc(g.name)}</div><div class="muted">${names.map(esc).join(' · ')||'No materials'}</div></div><div class="right"><div class="price">${money(raw)}</div>${g.updatedAt?`<div class="small muted refresh-status" style="margin-top:4px">${esc(formatDateMDY(g.updatedAt.slice(0,10)))}</div>`:''}</div></div><div class="component-actions group-actions"><button class="btn sell-btn" onclick="sellGroup('${esc(g.id)}')">Sell</button><button class="btn" onclick="editGroup('${esc(g.id)}')">Edit</button><button class="btn" onclick="openQrPrintGroup('${esc(g.id)}')">QR</button><button class="btn danger" onclick="deleteGroup('${esc(g.id)}')">Delete</button><span class="spacer"></span><button type="button" class="btn refresh-btn" data-group-refresh-id="${esc(g.id)}">Refresh</button></div></div>`});
+  visible.forEach(g=>{const raw=groupDisplayCost(g),updatedDate=groupUpdatedDate(g);const comps=(g.components||[]).map(c=>state.materials.find(m=>m.id===c.materialId)).filter(Boolean);const names=(g.components||[]).map(c=>{const m=state.materials.find(x=>String(x.id)===String(c.materialId));return m?(c.name||m.name):''}).filter(Boolean);h+=`<article class="card group-card" role="group" tabindex="0" aria-label="Group: ${esc(g.name)}. Press Enter to edit." onclick="if(!event.target.closest('button,a,input,select,textarea,[role=button]'))editGroup('${esc(g.id)}')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();editGroup('${esc(g.id)}')}"><div class="row between group-card-top"><div><div class="title">${esc(g.name)}</div><div class="muted">${names.map(esc).join(' · ')||'No materials'}</div></div></div><div class="group-summary-row"><div class="component-actions group-actions"><button class="btn sell-btn" onclick="sellGroup('${esc(g.id)}')">Sell</button><button class="btn" onclick="openQrPrintGroup('${esc(g.id)}')">QR</button></div><div class="group-price-info"><div class="price">${money(raw)}</div>${updatedDate?`<div class="small muted refresh-status" style="margin-top:4px">${esc(formatDateMDY(updatedDate))}</div>`:''}</div></div></article>`});
   document.getElementById('app').innerHTML=h;
+  document.querySelectorAll('.group-card .refresh-btn').forEach(button=>button.remove());
   if(keepFocus){const el=document.getElementById('groupTabSearch');if(el){el.focus();el.setSelectionRange(caret,caret);}}
 }
 
@@ -985,13 +1705,41 @@ document.addEventListener('focusin',function(e){
 });
 
 document.addEventListener('click',function(e){
-  const materialBtn=e.target.closest('[data-delete-material-id]');
-  if(materialBtn){e.preventDefault();e.stopPropagation();deleteMaterial(materialBtn.dataset.deleteMaterialId);return;}
-  const componentBtn=e.target.closest('[data-delete-component-id]');
-  if(componentBtn){e.preventDefault();e.stopPropagation();deleteComponent(componentBtn.dataset.deleteComponentId);return;}
   const btn=e.target.closest('[data-group-refresh-id]');
   if(btn){refreshGroup(btn.dataset.groupRefreshId);return;}
 });
 
 render();
+let deferredInstallPrompt=null,pwaSetupError='';
+const installButton=document.getElementById('installApp'),pwaStatus=document.getElementById('pwaStatus');
+function updatePwaStatus(){
+  const message=pwaSetupError||(!navigator.onLine?'Offline.':'');
+  pwaStatus.textContent=message;pwaStatus.hidden=!message;
+}
+window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();deferredInstallPrompt=event;installButton.hidden=false;
+});
+window.addEventListener('appinstalled',()=>{
+  deferredInstallPrompt=null;installButton.hidden=true;
+  pwaSetupError='Jewelry Materials was installed on this device.';updatePwaStatus();
+});
+installButton.addEventListener('click',async()=>{
+  if(!deferredInstallPrompt)return;
+  try{
+    await deferredInstallPrompt.prompt();
+    deferredInstallPrompt=null;installButton.hidden=true;
+  }catch(error){
+    pwaSetupError=`Could not start installation: ${error.message}`;updatePwaStatus();
+  }
+});
+window.addEventListener('online',updatePwaStatus);
+window.addEventListener('offline',updatePwaStatus);
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').catch(error=>{
+    pwaSetupError=`Offline support could not be enabled: ${error.message}`;updatePwaStatus();
+  });
+}else{
+  pwaSetupError='Offline support is not available in this browser.';updatePwaStatus();
+}
+updatePwaStatus();
 </script></body></html>

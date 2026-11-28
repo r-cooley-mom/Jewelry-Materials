@@ -1,0 +1,19 @@
+{
+  "id": "./Materials_Pricing_Working_Demo_v139.html",
+  "name": "Jewelry Materials",
+  "short_name": "Materials",
+  "description": "Track jewelry materials, purchases, and project pricing.",
+  "start_url": "./Materials_Pricing_Working_Demo_v139.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5f7",
+  "theme_color": "#222222",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
